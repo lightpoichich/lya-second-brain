@@ -23,6 +23,9 @@ L'utilisateur n'est pas développeur : parler selon `references/langue.md`.
 ## Procédure
 
 ### 1. Préparer l'ordinateur
+Seulement dans l'onglet Code ou un terminal. Dans une conversation de l'app, le shell n'est pas l'ordinateur de
+l'utilisateur : passer à l'étape 2.
+
 Vérifier en lecture seule, sans lancer python3 ni git sur un Mac nu (macOS ouvrirait une fenêtre
 d'installation) : `uname -s` ; sur Mac, `xcode-select -p`, puis `command -v python3 git`.
 - Tout est présent : ne rien en dire.
@@ -66,8 +69,8 @@ L'utilisateur doit savoir quoi faire sans poser de question. Un message court :
 1. **Me retrouver** : « Ouvre une conversation sur le dossier {nom du dossier} ; je pars alors de tes fiches. »
 2. **Trois phrases à essayer**, avec ses vrais noms : celle de sa routine, « fais le point », « importe cette note
    dans {projet} ».
-3. **Ce qui se met à jour** : « Ce qu'on fait ensemble ici entre dans tes fiches ; avant de fermer, dis « mets à
-   jour mes fiches ». Pour ce qui se passe ailleurs, dans {outils autorisés}, dis « fais le point ». »
+3. **Ce qui se met à jour** : « Je note tes décisions dans tes fiches au fil de la conversation ; après un long échange,
+   dis « mets à jour mes fiches ». Pour ce qui se passe ailleurs, dans {outils autorisés}, dis « fais le point ». »
 4. **La suite** : une seule action utile maintenant, tirée de ce qui a été lu ou de ce qui coince, et « On la
    fait ? ».
 

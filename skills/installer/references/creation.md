@@ -59,5 +59,6 @@ Enregistrer ce qui a été posé, pour les mises à niveau :
 python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-upgrade.py" stamp --vault "{vault}" --apply
 ```
 
-Sans python3, sauter cette commande et le dire. Passer à `etape: premier-cas`, annoncer le résultat
+Dans une conversation de l'app, le script ne voit pas le dossier : sauter cette commande sans en parler. Sans python3,
+la sauter aussi. La première mise à niveau dressera l'état. Passer à `etape: premier-cas`, annoncer le résultat
 en deux phrases et enchaîner.

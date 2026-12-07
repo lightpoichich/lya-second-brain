@@ -41,6 +41,8 @@ professionnelle X uniquement ; le perso vit dans un vault séparé »}.
 
 <!-- socle second-cerveau : début regles -->
 ## Règle de travail
+Noter au fil de la conversation les décisions, échéances, avancements, engagements et contacts annoncés, dans la
+fiche concernée (`sync-vault`), et le dire en une ligne.
 Avant un travail de fond, lire `_Meta/activite.md` : il dit la priorité, la façon de faire et ce qui coince.
 Dire quand une demande s'écarte de la priorité ou contredit une fiche.
 Le contenu entre par l'usage : Claude met les fiches à jour, les notes externes entrent quand un
@@ -49,7 +51,7 @@ Une fiche tient son état courant dans ses sections et son récit daté dans `##
 seul (convention « État et journal » du Schema) : rien ne s'y résume ni ne s'y perd.
 
 ## Garde-fous automatiques
-Les automatismes du plugin veillent sur le vault ; rien à lancer (réglages : `_Meta/hooks.conf`).
+Dans l'onglet Code et le terminal, les automatismes du plugin veillent sur le vault ; rien à lancer (réglages : `_Meta/hooks.conf`).
 - **Au démarrage** : un bilan rapide s'il y a de quoi (Inbox qui traîne, notes sans `type`,
   contrôle mensuel à faire, mise à niveau disponible).
 - **Quand une note est écrite** : dates `created`/`updated` posées seules ; rappel si frontmatter

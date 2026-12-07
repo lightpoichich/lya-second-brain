@@ -43,8 +43,8 @@ Lire le contrat `area` de `_Meta/Schema.md`, puis demander en une fois :
 
 ### 4. Poser le shell (ou combler les trous)
 - Créer `20-Areas/{slug}/{slug}.md`, jamais une fiche à plat. Frontmatter `type: area` rempli avec
-  les invariants, titre, ligne de responsabilité, sections `## Notes` et `## Journal` vides. Laisser les hooks du
-  vault poser `created` et `updated`.
+  les invariants, titre, ligne de responsabilité, sections `## Notes` et `## Journal` vides. Poser `created` et
+  `updated` à la date du jour.
 - **Mode compléter** (shell posé par `installer`) : comparer la fiche au contrat `area` du
   Schema, demander seulement les invariants manquants, remplir uniquement les champs et sections
   vides, sans réécrire ce qui est renseigné.

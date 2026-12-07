@@ -6,7 +6,7 @@
 | Un message signale que python3 ou git manque. | Sur Mac, accepter l'installation proposée par Claude, puis relancer la session. |
 | Lya ne voit pas un outil connecté. | Ouvrir une nouvelle session sur le même dossier et écrire « reprends l'installation ». |
 | Claude ne reconnaît pas une routine. | Ouvrir une nouvelle session dans le vault, puis écrire « quelles sont mes routines ». |
-| Les fiches ne se mettent pas à jour en fin de session. | Vérifier que la session est ouverte dans le vault et a duré au moins 20 minutes, ou écrire « mets à jour mes fiches ». |
+| Les fiches ne se mettent pas à jour en fin de session. | Écrire « mets à jour mes fiches ». La mise à jour complète n'est automatique que dans l'onglet Code et le terminal, après 20 minutes d'échange. |
 | Les fiches ignorent un mail ou un rendez-vous récent. | Écrire « fais le point ». |
 | Claude dit ne pas pouvoir modifier ou supprimer un fichier. | Lui demander de redemander l'autorisation, puis l'accepter dans la fenêtre de l'app. |
 | Claude répond souvent « Rien à répercuter. ». | Augmenter [`SYNC_MIN_MINUTES`](entretenir.md#changer-les-réglages). |

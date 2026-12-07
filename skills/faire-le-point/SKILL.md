@@ -16,7 +16,9 @@ le vault. Ce skill le rattrape, puis dit quoi faire.
 ## Procédure
 
 ### 1. Situer
-`python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-resolve.py" "$PWD"` rend `vault` (racine). Si
+`python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-resolve.py" "$PWD"` rend `vault` (racine). Dans une conversation de l'app, le dossier de
+l'utilisateur est joint à distance et le shell ne le voit pas : ne pas lancer le script, chercher `_Meta/` avec les
+outils de fichiers du dossier joint. Si
 `CLAUDE_PLUGIN_ROOT` est inconnu, remonter jusqu'à un dossier contenant `_Meta/`, sinon prendre le chemin
 déclaré dans `~/.claude/CLAUDE.md`. Sans vault, orienter vers `installer`.
 
@@ -55,6 +57,9 @@ Une demi-page au plus, dans cet ordre, sans section vide :
    Chacune est faisable dans la session (brouillon, préparation, document), et
    commence avec ce qui est déjà connu : ne demander que ce qui manque vraiment.
 5. **Ce que je n'ai pas pu lire**, s'il y a lieu.
+
+Si aucun rapport `audit-vault-*.md` de moins de trente jours n'existe et que le vault a plus d'un mois, ajouter une
+ligne : « Dis « vérifie mon espace » quand tu as dix minutes. »
 
 Sans changement notable, le dire en une phrase et proposer l'action la plus utile. Dès qu'une action est
 choisie, la faire ; ce qui part vers un tiers va dans `00-Inbox/_drafts/`, jamais envoyé.

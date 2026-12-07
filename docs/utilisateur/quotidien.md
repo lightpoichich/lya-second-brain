@@ -49,9 +49,9 @@ En fin de session, Claude met à jour cette fiche seule. Ce qui concerne d'autre
 
 ## Mettre à jour les fiches
 
-Avant de fermer une conversation, écrire « mets à jour mes fiches ». Les décisions, les statuts, les tâches et les contacts y sont reportés.
+Claude note dans les fiches les décisions, les échéances et les contacts que vous annoncez, puis l'indique : « Noté dans Acme. ». Après un long échange, écrire « mets à jour mes fiches » pour vérifier que rien n'a été oublié. Fermer la conversation n'enregistre rien de plus.
 
-Dans l'onglet Code et le terminal, Claude le fait de lui-même après au moins 20 minutes d'échange. Quand rien n'a changé, il répond « Rien à répercuter. ».
+Dans l'onglet Code et le terminal, une mise à jour complète se lance aussi d'elle-même après au moins 20 minutes d'échange. Quand rien n'a changé, il répond « Rien à répercuter. ».
 
 ## Réutiliser une méthode
 

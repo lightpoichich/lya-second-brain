@@ -60,6 +60,8 @@ Si l'export est déjà là :
 python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-inventory.py" scan "{dossier de l'export}" --label claude
 ```
 
+Dans une conversation de l'app, copier d'abord l'export dans l'espace de travail de la session.
+
 Lire maintenant la mémoire générale et celle des projets ; l'import complet se propose après la création.
 
 **Aucun outil** : proposer de coller un texte (présentation, liste de tâches, compte rendu) ou de
