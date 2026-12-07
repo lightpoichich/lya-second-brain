@@ -33,3 +33,7 @@ dev/evals/**/timing.json
 
 # Copies de travail des agents (worktrees isolés)
 .claude/worktrees/
+
+# Aide construite
+site-aide/
+.cache/

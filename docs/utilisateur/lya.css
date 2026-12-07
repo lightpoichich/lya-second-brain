@@ -1,0 +1,3 @@
+/* Couleurs de devLC ; `body` l'emporte sur la palette du thème. */
+body[data-md-color-scheme] { --md-primary-fg-color: #4c8481; --md-accent-fg-color: #35706d; --md-accent-fg-color--transparent: #4c84811a; --md-typeset-a-color: #35706d; }
+body[data-md-color-scheme="slate"] { --md-accent-fg-color: #7fbab6; --md-typeset-a-color: #7fbab6; }
