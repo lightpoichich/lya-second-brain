@@ -1,0 +1,49 @@
+# Aide de Lya : docs/utilisateur/ construit en site statique par scripts/construire-aide.sh.
+[project]
+site_name = "Lya"
+site_description = "Aide de Lya, le second cerveau pour Claude"
+site_url = "https://lightpoichich.github.io/lya-second-brain/"
+repo_url = "https://github.com/lightpoichich/lya-second-brain"
+repo_name = "lya-second-brain"
+copyright = "Lya, par <a href=\"https://devlc.co\">devLC</a>"
+docs_dir = "docs/utilisateur"
+site_dir = "site-aide"
+extra_css = ["lya.css"]
+nav = [
+  { "Accueil" = "index.md" },
+  { "Installer Lya" = "installer.md" },
+  { "Au quotidien" = "quotidien.md" },
+  { "Importer" = "importer.md" },
+  { "Assistants" = "assistants.md" },
+  { "Contrôler et mettre à jour" = "entretenir.md" },
+  { "Organisation du vault" = "comprendre.md" },
+  { "Confidentialité" = "confidentialite.md" },
+  { "Résoudre un problème" = "depannage.md" },
+]
+
+[project.theme]
+language = "fr"
+font = false
+features = ["content.code.copy", "navigation.top", "navigation.footer", "search.highlight", "toc.follow"]
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Passer en mode sombre"
+
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Passer en mode clair"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+tables = {}
+
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [{ name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }]
+
+[project.markdown_extensions.toc]
+permalink = true
+slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }

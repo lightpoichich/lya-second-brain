@@ -129,7 +129,7 @@ python3 hooks/vault-inventory.py scan {dossier ou archive.zip} --vault {vault} -
 
 ## Principes de conception
 
-Le rationnel de l'organisation PARA, côté utilisateur, est dans [Comprendre l'organisation du vault](comprendre-para.md).
+Le rationnel de l'organisation PARA, côté utilisateur, est dans [Comprendre l'organisation du vault](utilisateur/comprendre.md).
 
 - **Structure d'abord** : les skills génèrent l'arborescence, les schémas et des fiches vides. Le contenu entre dans le vault par l'usage.
 - **Import à la demande** : une note entre dans le vault quand un besoin concret la justifie. Le vault n'est pas rempli en bloc au démarrage.

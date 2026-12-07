@@ -1,0 +1,26 @@
+# Publie l'aide sur GitHub Pages à chaque changement de main.
+name: Aide
+on:
+  push:
+    branches: [main]
+    paths: ["docs/utilisateur/**", "zensical.toml", "scripts/construire-aide.sh", ".github/workflows/aide.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: aide
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/construire-aide.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site-aide
+      - id: pages
+        uses: actions/deploy-pages@v4

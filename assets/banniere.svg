@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="Lya, le second cerveau pour Claude">
+  <rect width="1280" height="360" rx="24" fill="#f5f0eb"/>
+  <g font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif">
+    <text x="88" y="200" font-size="150" font-weight="700" letter-spacing="-5" fill="#191106">Lya<tspan fill="#4c8481">_</tspan></text>
+    <text x="94" y="290" font-size="34" fill="#303135">Le second cerveau pour Claude</text>
+  </g>
+  <g stroke="#4c8481" stroke-width="3" opacity=".55">
+    <path d="M960 180 850 92M960 180 830 226M960 180 932 300M960 180 1078 88M960 180 1120 206M960 180 1062 296M850 92 830 226M1078 88 1120 206M932 300 1062 296M1120 206 1200 130M1078 88 1200 130" fill="none"/>
+  </g>
+  <g fill="#f5f0eb" stroke="#4c8481" stroke-width="4">
+    <circle cx="850" cy="92" r="17"/><circle cx="830" cy="226" r="22"/><circle cx="932" cy="300" r="14"/><circle cx="1078" cy="88" r="24"/><circle cx="1120" cy="206" r="18"/><circle cx="1062" cy="296" r="20"/><circle cx="1200" cy="130" r="12"/>
+  </g>
+  <circle cx="960" cy="180" r="44" fill="#4c8481"/><circle cx="960" cy="180" r="15" fill="#f5f0eb"/>
+  <circle cx="1078" cy="88" r="9" fill="#c06030"/>
+</svg>

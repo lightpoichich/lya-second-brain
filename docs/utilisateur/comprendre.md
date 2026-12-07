@@ -2,7 +2,7 @@
 
 Le vault range chaque information selon ce que vous devez en faire. Cette règle, issue de la méthode PARA (Projects, Areas, Resources, Archive), permet à Claude de distinguer ce qui est en cours, ce qui est permanent, ce qui sert de référence et ce qui est clos. Il charge ainsi le bon contexte sans relire tout le vault.
 
-Cette page complète le [guide d'utilisation](../README.md). Elle est utile avant de modifier la structure du vault, ou pour comprendre pourquoi une note a été rangée à un endroit.
+Cette page complète [Utiliser Lya au quotidien](quotidien.md). Elle est utile avant de modifier la structure du vault, ou pour comprendre pourquoi une note a été rangée à un endroit.
 
 ## Pourquoi classer par usage plutôt que par sujet
 
