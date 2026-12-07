@@ -54,20 +54,16 @@ rattachements faits.
 - **Plan puis exécution** pour tout geste multi-fichiers (renommer, scinder, fusionner, archiver) :
   plan exhaustif affiché, validation, commit git du vault proposé, puis exécution.
 - **Références structurelles seulement** : un déplacement réécrit ce qui pointe vers le contenant
-  (wikilinks, frontmatter `area:`, chemins des zones de personas), jamais les champs sémantiques
+  (wikilinks, frontmatter `area:`), jamais les champs sémantiques
   (`domaine:`, `tags:`, titre) ; en cas de doute sur un champ, demander.
-- **Personas signalées** : tout changement à un `_personas/{slug}/CLAUDE.md` figure dans le plan,
-  jamais en silence.
 - Le sensible 🔒 se rattache en renvoi, jamais en copie (`governance.md`).
 
 ## Références
 - `references/projet.md` : naître ou compléter un projet, relier le dossier de travail, nourrir,
   raccrocher au vault.
-- `references/area.md` : naître ou compléter une area, rattacher projets et personas.
+- `references/area.md` : naître ou compléter une area, rattacher ses projets.
 - `references/restructurer.md` : renommer, scinder, fusionner une area ; points de contact à
   recenser, mécanique transactionnelle.
-- `references/archiver.md` : archiver une area ou un projet ; pré-checks, promotion en Resources,
-  retrait des personas.
-- `references/liaison-depot.md` : poser `repo:` et `dossier-travail:`, approuver les imports du
-  `CLAUDE.md` d'un dépôt.
+- `references/archiver.md` : archiver une area ou un projet ; pré-checks, promotion en Resources.
+- `references/liaison-depot.md` : poser `repo:` et `dossier-travail:`.
 - `references/nourrir.md` : quoi rattacher à un projet neuf, délégation à `ranger`.

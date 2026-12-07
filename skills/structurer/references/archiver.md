@@ -19,13 +19,10 @@ Dans cet ordre, avant de rien déplacer :
 2. **Contenu encore utile.** Parcourir le dossier de l'area. Une note qui sert au-delà de la
    responsabilité morte (trame, référentiel, benchmark) : proposer sa promotion en `30-Resources/`
    (frontmatter `type: resource`, wikilinks repris).
-3. **Personas.** Repérer chaque `_personas/*/CLAUDE.md` qui déclare une zone sur cette area ; le
-   retrait fait partie du plan. Si une persona se retrouve sans aucune zone, alerter : l'utilisateur
-   décide de la retirer ou de la repointer, pas le skill.
 
 ### 2. Le plan
 Réaffectations décidées, promotions vers Resources, déplacement de `20-Areas/{slug}/` vers
-`40-Archive/{slug}/`, retraits de zones des personas, devenir des wikilinks entrants. Validation,
+`40-Archive/{slug}/`, devenir des wikilinks entrants. Validation,
 puis commit git proposé.
 
 ### 3. Exécution
@@ -35,13 +32,11 @@ puis commit git proposé.
 - Marquer la fiche : le Schema ne prévoit pas de `status` pour `area`. Poser une ligne « Archivée
   le {date}, {raison en quelques mots} » en tête de corps, frontmatter inchangé (pas de champ hors
   Schema).
-- Retirer la zone des personas concernées (changement listé au plan).
 - Ne pas réécrire les wikilinks entrants `[[{slug}]]` : ils résolvent par nom et l'historique
-  (briefs passés, meetings) continue de pointer vers la fiche archivée.
+  (réunions, routines) continue de pointer vers la fiche archivée.
 
 ### 4. Rapport
-Actions faites, projets réaffectés, notes promues, personas modifiées, alerte « persona sans
-zone » le cas échéant.
+Actions faites, projets réaffectés, notes promues.
 
 ## Projet : livré, abandonné ou en sommeil
 
@@ -56,11 +51,9 @@ zone » le cas échéant.
 4. **Dossier de travail relié.** Une fiche avec `repo:` ou `dossier-travail:` cesse d'être trouvée
    depuis ce dossier une fois archivée : le résolveur ne cherche que dans `10-Projects/`. Le
    signaler ; depuis ce dossier, `sync-vault` ne proposera plus rien.
-5. **Personas.** Une zone de persona sur le dossier du projet se retire, changement listé au plan.
 
 ### 2. Le plan
-Statut final, report des restes, promotions, déplacement de `10-Projects/{slug}/` vers l'archive,
-zones de personas retirées. Validation, puis commit git proposé.
+Statut final, report des restes, promotions, déplacement de `10-Projects/{slug}/` vers l'archive. Validation, puis commit git proposé.
 
 ### 3. Exécution
 - Reporter les restes et promouvoir les notes décidées avant le déplacement.
@@ -72,4 +65,4 @@ zones de personas retirées. Validation, puis commit git proposé.
   par nom. Dans la liste des projets de l'area, marquer le projet comme archivé.
 
 ### 4. Rapport
-Actions faites, restes reportés, notes promues, dossier de travail délié, personas modifiées.
+Actions faites, restes reportés, notes promues, dossier de travail délié.

@@ -22,11 +22,6 @@ cd "$VAULT" 2>/dev/null || exit 0
 DSSTORE=$(find . -type f -name '.DS_Store' 2>/dev/null | wc -l | tr -d ' ')
 [ "${DSSTORE:-0}" -gt 0 ] && find . -type f -name '.DS_Store' -delete 2>/dev/null
 
-# Fiches au-dessus de leur budget de taille (rotation des journaux, voir vault-journal.py) : signalement seul.
-JOURNAL_SUMMARY="$(python3 "$HOOKS_DIR/vault-journal.py" check --vault "$VAULT" --summary 2>/dev/null)"
-# Mémoire native du dossier de lancement (budget de l'index, sensible apparent, voir vault-memory.py) : signalement seul.
-LAUNCH_DIR="${CLAUDE_PROJECT_DIR:-$(stdin_field cwd)}"; [ -d "$LAUNCH_DIR" ] || LAUNCH_DIR="$VAULT"
-MEMORY_SUMMARY="$(cd "$LAUNCH_DIR" 2>/dev/null && python3 "$HOOKS_DIR/vault-memory.py" check --vault "$VAULT" --summary 2>/dev/null)"
 # Mise à niveau du vault (fiche d'installation absente, ou gabarits du plugin changés depuis l'intégration, voir vault-upgrade.py) :
 # signalement seul, rien quand il n'y a rien à faire. UPGRADE_REMINDER=0 coupe le signal.
 UPGRADE_SUMMARY=""
@@ -34,7 +29,7 @@ if [ "$(vault_conf "$VAULT" UPGRADE_REMINDER 1)" != 0 ]; then
   UPGRADE_SUMMARY="$(python3 "$HOOKS_DIR/vault-upgrade.py" check --vault "$VAULT" --summary 2>/dev/null)"
 fi
 
-DSSTORE="$DSSTORE" JOURNAL_SUMMARY="$JOURNAL_SUMMARY" MEMORY_SUMMARY="$MEMORY_SUMMARY" UPGRADE_SUMMARY="$UPGRADE_SUMMARY" \
+DSSTORE="$DSSTORE" UPGRADE_SUMMARY="$UPGRADE_SUMMARY" \
 INBOX_STALE_DAYS="$(vault_conf "$VAULT" INBOX_STALE_DAYS 14)" \
 AUDIT_REMINDER_DAYS="$(vault_conf "$VAULT" AUDIT_REMINDER_DAYS 30)" \
 EXCLUDE="$(vault_conf "$VAULT" EXCLUDE "")" \
@@ -47,7 +42,7 @@ dsstore = int(os.environ.get("DSSTORE", "0") or 0)
 now = time.time()
 
 # Exclusions structurelles + celles de _Meta/hooks.conf (préfixes relatifs, séparés par des virgules)
-EXCLUDE = ["_Meta/", "_personas/", ".obsidian/", ".claude/", ".git/", "40-Archive/", "00-Inbox/"]
+EXCLUDE = ["_Meta/", ".obsidian/", ".claude/", ".git/", "40-Archive/", "00-Inbox/"]
 EXCLUDE += [e.strip().strip("/") + "/" for e in os.environ.get("EXCLUDE", "").split(",") if e.strip()]
 def excluded(path):
     rel = os.path.relpath(path, vault).replace(os.sep, "/")
@@ -104,8 +99,6 @@ if inbox_count and inbox_oldest >= stale_days:
 if no_type: segs.append(f"{no_type} sans type")
 if stray: segs.append(f"{stray} .md égaré(s) à la racine")
 if dsstore: segs.append(f"{dsstore} .DS_Store purgé(s)")
-if os.environ.get("JOURNAL_SUMMARY"): segs.append(os.environ["JOURNAL_SUMMARY"])
-if os.environ.get("MEMORY_SUMMARY"): segs.append(os.environ["MEMORY_SUMMARY"])
 if os.environ.get("UPGRADE_SUMMARY"): segs.append(os.environ["UPGRADE_SUMMARY"])
 
 # Rituel d'audit : dernier rapport audit-vault-{date}.md plus vieux que AUDIT_REMINDER_DAYS (0 coupe le rappel).

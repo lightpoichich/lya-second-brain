@@ -2,11 +2,10 @@
 name: audit-vault
 description: >-
   Contrôle technique d'un vault Obsidian PARA : wikilinks cassés, orphelines, frontmatter hors
-  Schema, nommage, Inbox stale, projets à archiver, areas mortes, personas invalides, fiches trop
-  lourdes, mémoire native de Claude Code. Produit un rapport daté dans 00-Inbox/ puis propose le
+  Schema, nommage, Inbox stale, projets à archiver, areas mortes, routines cassées, fiches
+  trop lourdes. Produit un rapport daté dans 00-Inbox/ puis propose le
   traitement par lots, sans écrire avant validation. S'utilise quand l'utilisateur dit « audit du
-  vault », « fais le ménage », « c'est le bazar », « cette fiche est trop lourde », « fais le point
-  sur la mémoire », ou sur rituel mensuel. Pour répercuter la session en cours, voir sync-vault.
+  vault », « fais le ménage », « c'est le bazar », « cette fiche est trop lourde », ou sur rituel mensuel. Pour répercuter la session en cours, voir sync-vault.
 ---
 
 # Audit vault
@@ -32,16 +31,12 @@ un dossier contenant `_Meta/`, sinon prendre le chemin absolu du vault déclaré
 `~/.claude/CLAUDE.md`. Lire ensuite `_Meta/Schema.md` du vault trouvé : il fixe les types et les
 champs requis.
 
-Dérouler les cinq groupes de checks de `references/checks.md` :
+Dérouler les quatre groupes de checks de `references/checks.md` :
 1. **Intégrité structurelle** : liens, orphelines, frontmatter, nommage, structure, pollution.
-2. **Fraîcheur et archivage** : Inbox stale, projets à archiver, briefs et audits anciens, index
+2. **Fraîcheur et archivage** : Inbox stale, projets à archiver, audits anciens, index
    désynchronisés.
-3. **Areas et personas** : areas mortes, obèses ou sans consommateur, zones de personas invalides,
-   skills retirés encore cités.
-4. **Taille des fiches** : fiches au-dessus de leur budget, rotables ou bloquées, skills qui écrivent
-   un récit daté hors journal.
-5. **Mémoire native** : tous les dossiers mémoire de la machine, budget, sensible apparent, pointeurs
-   vers le vault, règles répétées. Lecture seule ; le rapport ne cite jamais le contenu d'une mémoire.
+3. **Areas et routines** : areas mortes ou trop chargées, routines dont une source n'existe plus.
+4. **Taille des fiches** : fiches trop lourdes à relire.
 
 ### 2. Écrire le rapport, donner la synthèse
 Rapport `00-Inbox/audit-vault-{YYYY-MM-DD}.md`, écrasé si l'audit est relancé le même jour :
@@ -53,8 +48,7 @@ Rapport `00-Inbox/audit-vault-{YYYY-MM-DD}.md`, écrasé si l'audit est relancé
   - **Lot A, mécanique** : restauration d'une règle sans jugement ni contenu inventé.
   - **Lot B, délégué** : le geste appartient à un skill dédié (`structurer` pour archiver, scinder
     ou compléter une area ou un projet, `sync-vault` pour le contenu).
-  - **Lot C, décision humaine** : recaler une deadline, trancher un lien cassé, créer ou non une
-    zone de persona.
+  - **Lot C, décision humaine** : recaler une deadline, trancher un lien cassé.
 
 Dans la conversation, synthèse compacte de cinq lignes au plus, sans recopier le rapport :
 ```

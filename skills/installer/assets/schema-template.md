@@ -23,15 +23,12 @@ updated: {YYYY-MM-DD}
   réunion datées, `type: meeting`), `research/` (notes de travail, audits, plans), `livrables/`
   (figé, ce qui est parti chez le tiers).
 - **Pas de note datée à plat** à la racine d'un projet : sa place est `meetings/` ou `research/`.
-- **Racine d'une area** : ses référentiels courants seulement ; les flux (réunions, dossiers, posts,
-  briefs) vivent en sous-dossiers ; l'historique clos part en `40-Archive/`.
+- **Racine d'une area** : ses référentiels courants seulement ; les flux (réunions, dossiers) vivent en sous-dossiers ; l'historique clos part en `40-Archive/`.
 - **État et journal** : une fiche d'area ou de projet sépare son état courant (sections ordinaires,
   réécrites à chaque mise à jour) de son récit daté (section `## Journal`). Tout skill qui écrit dans
   une fiche, du plugin ou propre au vault, suit la même règle : une entrée par événement, en tête de
   `## Journal`, au format `- **{AAAA-MM-JJ} : {titre}.**` suivi du détail complet en sous-puces ;
-  ajout seul, jamais de réécriture d'une entrée passée. Quand la fiche dépasse son budget de taille
-  (`_Meta/hooks.conf`), les entrées anciennes sortent mot pour mot vers
-  `{dossier de la fiche}/journal/{slug}-{AAAA}-T{n}.md` ; la fiche en garde l'index `## Journaux`.
+  ajout seul, jamais de réécriture d'une entrée passée.
 <!-- socle second-cerveau : fin conventions -->
 
 ## Types de fiches
@@ -63,15 +60,6 @@ dossier-travail: { chemin absolu | [chemin, chemin] }  # optionnel, un chemin pa
 tags: [project]
 ```
 
-### `journal` : entrées sorties d'une fiche par rotation
-Écrit par `hooks/vault-journal.py`, jamais à la main ni par un skill. Lu à la demande depuis l'index
-`## Journaux` de la fiche source. Hérite de la sensibilité de sa source.
-```yaml
-type: journal
-source: "[[{slug de la fiche}]]"
-periode: {AAAA-Tn}
-```
-
 ### `meeting`
 ```yaml
 type: meeting
@@ -82,24 +70,15 @@ décisions: [ ... ]
 actions: [ ... ]
 ```
 
-### `adr` : décision (technique ou autre)
+### `contact`
+Personne avec qui tu travailles, dans `30-Resources/contacts/{prenom-nom}.md`. Contexte professionnel
+seulement.
 ```yaml
-type: adr
-status: { proposed | accepted | superseded }
-date: {YYYY-MM-DD}
-décideurs: [ ... ]
+type: contact
+organisation: { ... }
+role: { ... }
+lien: ["[[{projet ou area}]]"]
 ```
-Corps : Contexte, Décision, Conséquences, Alternatives.
-
-### `incident`
-```yaml
-type: incident
-date: {YYYY-MM-DD}
-sévérité: { ... }
-services: [ ... ]
-statut: { ... }
-```
-Corps : Timeline, Post-mortem.
 
 ### `resource`
 Référentiel réutilisable (trame, runbook, benchmark, méthodo).
@@ -107,14 +86,6 @@ Référentiel réutilisable (trame, runbook, benchmark, méthodo).
 type: resource
 domaine: { ... }
 tags: [resource]
-```
-
-### `brief`
-Brief du jour, écrit par `brief-du-jour` dans `00-Inbox/briefs/{YYYY-MM-DD}.md`.
-```yaml
-type: brief
-date: {YYYY-MM-DD}
-status: { draft | done }
 ```
 
 ### `draft` : livrable externe en attente de validation
@@ -134,9 +105,16 @@ Cycle de vie : `en-attente`, puis `validé` (humain), puis `envoyé` (humain), p
 trace sur `lien`, ou `abandonné` si périmé. `_drafts/` ne garde pas d'état terminal : `sync-vault`
 l'en sort.
 
+### `plan`
+État de l'installation, dans `00-Inbox/plan-vault.md`. Écrit par `installer`.
+```yaml
+type: plan
+etape: { collecte | validation | creation | premier-cas | termine }
+date: {YYYY-MM-DD}
+```
+
 ### `note`
-Note de travail scopée à un projet, une area ou l'inbox (recherche, préparation, compte-rendu
-d'installation). Préférer un type dédié quand il existe.
+Note de travail scopée à un projet, une area ou l'inbox (recherche, préparation). Préférer un type dédié quand il existe.
 ```yaml
 type: note
 tags: [ ... ]
@@ -151,7 +129,7 @@ findings: { critical: N, warnings: N, infos: N }
 ```
 
 ### `moc`
-Fiche de `_Meta/` (Schema, governance, sources, derivation) ou index.
+Fiche de `_Meta/` (Schema, governance, sources) ou index.
 ```yaml
 type: moc
 topic: { ... }

@@ -1,7 +1,6 @@
 # Area : naître ou compléter
 
-Une area porte des projets (frontmatter `area:` et wikilink), des zones de personas et le brief :
-chaque geste réécrit ces rattachements.
+Une area porte des projets (frontmatter `area:` et wikilink) : chaque geste réécrit ces rattachements.
 
 ## Garde-fous
 
@@ -11,12 +10,9 @@ chaque geste réécrit ces rattachements.
   découverte bloquante (projet actif rattaché, collision de noms) se traite avant d'agir, pas dans
   le rapport final.
 - **Références structurelles seulement** : réécrire ce qui pointe vers l'area (wikilinks
-  `[[slug]]`, frontmatter `area:`, chemins dans les zones des personas). Ne pas toucher aux champs
+  `[[slug]]`, frontmatter `area:`). Ne pas toucher aux champs
   sémantiques (`domaine:`, `tags:`, wording d'un titre) ni inventer de contenu ; en cas de doute sur
   un champ, demander.
-- **Personas signalées, pas modifiées en silence** : tout changement à un
-  `_personas/{slug}/CLAUDE.md` figure dans le plan. Si une persona se retrouve sans zone, alerter au
-  lieu de la vider.
 - **Cadre sans contenu** : à la naissance, un shell conforme et des sections vides. Le contenu entre
   par l'usage.
 - **Renvoi, jamais copie pour le 🔒** (`governance.md`).
@@ -43,10 +39,7 @@ de désarchiver plutôt que recréer. Une area proche : le signaler et confirmer
 Lire le contrat `area` de `_Meta/Schema.md`, puis demander en une fois :
 - le nom, qui donne le titre et le slug kebab-case ;
 - la responsabilité en une ligne ;
-- les objets récurrents, la cadence, les outils (ou « à préciser ») ;
-- qui lit l'area : proposer de la rattacher aux zones d'une persona existante (lecture ou
-  écriture), ce qui modifie son `CLAUDE.md` et se valide. Sans consommateur, créer quand même et le
-  signaler.
+- les objets récurrents, la cadence, les outils (ou « à préciser »).
 
 ### 4. Poser le shell (ou combler les trous)
 - Créer `20-Areas/{slug}/{slug}.md`, jamais une fiche à plat. Frontmatter `type: area` rempli avec
@@ -61,10 +54,10 @@ Lire le contrat `area` de `_Meta/Schema.md`, puis demander en une fois :
   fiche area liste ses projets en retour).
 - **Nourrir**, en option : déléguer à `ranger` (note d'inbox, doc, URL qui fonde l'area).
 - Mettre à jour un MOC ou un index s'il en existe un.
-- Confirmer : chemin créé, frontmatter posé, rattachements, consommateur déclaré.
+- Confirmer : chemin créé, frontmatter posé, rattachements.
 
 ## Références
 - `references/restructurer.md` : renommer, scinder, fusionner ; points de contact à recenser,
   mécanique transactionnelle.
-- `references/archiver.md` : pré-checks bloquants, promotion en Resources, retrait des personas.
+- `references/archiver.md` : pré-checks bloquants, promotion en Resources.
 - Contrat `area` du vault : `_Meta/Schema.md`, lu à l'étape 3.

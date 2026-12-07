@@ -4,7 +4,7 @@
 
 Claude rappelle le contrôle quand le dernier date de plus de 30 jours.
 
-1. Ouvrir une session dans le vault et écrire « audit du vault ». Claude relève les liens cassés, les projets à clore, les domaines inactifs et les fiches trop lourdes, puis écrit un rapport dans `00-Inbox/`.
+1. Ouvrir une session dans le vault et écrire « audit du vault ». Claude relève les liens cassés, les projets à clore, les domaines inactifs, les routines à corriger et les fiches trop lourdes, puis écrit un rapport dans `00-Inbox/`.
 2. Valider les corrections simples en une fois, les autres une par une.
 
 ## Installer une nouvelle version
@@ -24,7 +24,7 @@ Une nouvelle version peut améliorer les règles et les réglages posés dans le
 
 - Un fichier jamais modifié est remplacé. Une copie de l'ancien est gardée hors du vault.
 - Un fichier personnalisé n'est changé qu'avec votre accord, en gardant vos ajouts.
-- Les assistants et leurs routines ne sont pas modifiés.
+- Les routines ne sont pas modifiées.
 
 ## Changer les réglages
 
@@ -37,6 +37,5 @@ Les réglages sont dans `_Meta/hooks.conf`, une ligne `CLÉ=valeur` par réglage
 | `INBOX_STALE_DAYS` | Âge d'une note à trier avant signalement, en jours | 14 |
 | `AUDIT_REMINDER_DAYS` | Âge du dernier contrôle avant rappel, en jours ; `0` supprime le rappel | 30 |
 | `UPGRADE_REMINDER=0` | Supprime l'annonce d'une mise à niveau | active |
-| `JOURNAL_ROTATION=0` | Garde tout le journal dans la fiche, même quand elle devient trop lourde | allègement actif |
 
 Les autres réglages sont dans la [référence technique](https://github.com/lightpoichich/lya-second-brain/blob/main/docs/reference-technique.md).

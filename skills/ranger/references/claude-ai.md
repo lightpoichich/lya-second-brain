@@ -28,8 +28,8 @@ L'utilisateur colle la réponse dans Claude Code (« importe cette passation dan
 Traiter le texte comme une distillation vers la fiche cible, selon l'étape 4 de `references/lot.md` :
 état et décisions dans les sections de la fiche, chronologie dans `## Journal`, clé
 `claude:passation:{slug du projet}` en source. Sans fiche cible, proposer `structurer`. Les
-instructions du projet nourrissent la section de contexte de la fiche, ou une proposition de
-persona par `assistants` quand elles décrivent un rôle durable.
+instructions du projet nourrissent la section de contexte de la fiche, ou une
+routine par `routines` quand elles décrivent un travail répété.
 
 La qualité dépend de ce que le projet Claude.ai retrouve de ses conversations passées : sans
 recherche dans l'historique, la réponse se limite aux instructions, aux documents et à la
@@ -57,7 +57,7 @@ leur résumé. Correspondances par défaut :
 
 | Élément | Proposition |
 |---|---|
-| `projet claude` | projet ou area du vault, existant ou créé par `structurer` ; la mémoire du projet donne son état courant, à distiller en premier ; description et instructions vers la fiche, ou proposition de persona ; le projet d'exemple d'Anthropic s'ignore |
+| `projet claude` | projet ou area du vault, existant ou créé par `structurer` ; la mémoire du projet donne son état courant, à distiller en premier ; description et instructions vers la fiche, ou proposition de routine ; le projet d'exemple d'Anthropic s'ignore |
 | `document claude` | `copier` dans le dossier du projet ou `30-Resources/` s'il est figé, `renvoyer` s'il vit ailleurs |
 | `conversation claude` | `distiller` vers la fiche du projet ; `ignorer` pour un échange sans décision ni fait durable |
 | `mémoire claude` | mémoire générale et `profile` : proposer un ajout à l'encart de contexte du `~/.claude/CLAUDE.md`, sur accord ; fichier de domaine (`/areas/…`) : `distiller` vers l'area ; fichier de personne (`/people/…`) : `distiller` vers la fiche de la personne ou de l'organisation |
@@ -69,7 +69,5 @@ leur résumé. Correspondances par défaut :
   conversation découpée.
 - Format non documenté par Anthropic : le script lit les champs connus et ignore les autres. Un
   élément manquant (instructions, documents) se signale dans la synthèse.
-- À l'installation, l'export se demande dès le cadre de l'entretien ; sa mémoire oriente
-  l'interview et pré-remplit la matière première, fait par fait confirmée
-  (`installer/references/entretien.md`, section « Historique Claude.ai ») ; l'import se fait en
-  phase 3 (`installer/references/migration.md`).
+- À l'installation, seule la mémoire de l'export est lue, pour la carte de l'activité
+  (`installer/references/collecte.md`) ; l'import complet se fait ensuite, par ce mode.

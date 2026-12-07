@@ -2,14 +2,9 @@
 
 Les demandes se font en langage courant. Les phrases entre guillemets sont des exemples ; une formulation proche fonctionne aussi.
 
-## Lire le brief du matin
+## Lancer une routine
 
-Le brief rassemble les priorités, les alertes, l'agenda, les tâches et les éléments à valider.
-
-1. Ouvrir une session sur le dossier `_personas/cos`, ou saisir `cos` dans un terminal si le raccourci a été créé.
-2. Écrire « mon brief ».
-
-Le brief s'appuie sur le vault et sur les connecteurs déclarés dans `_Meta/sources.md`. Sa dernière ligne cite les sources à connecter.
+Écrire la phrase de la routine, par exemple « prépare mon prochain rendez-vous ». La création est décrite dans [Créer des routines](routines.md).
 
 ## Ranger une note
 

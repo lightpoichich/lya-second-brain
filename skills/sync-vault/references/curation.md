@@ -2,13 +2,13 @@
 
 `sync-vault` fait deux gestes en un : intégrer ce qui a bougé et garder la fiche concise. Une fiche
 utile est à jour et dense. La concision vaut pour l'état courant ; le récit daté ne s'élague pas, il
-s'écrit dans `## Journal` et sort de la fiche par rotation (section 7).
+s'écrit dans `## Journal` (section 7).
 
 ## 1. Ce qu'on intègre
 
 | Mouvement repéré | Fiche cible | Geste |
 |------------------|-------------|-------|
-| Décision prise | Project ou Area (section Décisions) ; fiche `adr` si le Schema l'a | inscrire la décision et sa raison en une ligne |
+| Décision prise | Project ou Area (section Décisions) | inscrire la décision et sa raison en une ligne |
 | Statut qui change (projet livré, en pause) | fiche Project | mettre `status` à jour et le refléter dans le résumé |
 | Deadline qui bouge | fiche Project | remplacer `deadline`, avec la raison si utile |
 | Todo fait ou nouveau | fiche porteuse | retirer le fait, ajouter le neuf |
@@ -17,7 +17,7 @@ s'écrit dans `## Journal` et sort de la fiche par rotation (section 7).
 
 ## 2. Ce qu'on garde
 
-Le vault sert de contexte aux personas et aux sessions futures. On préserve :
+Le vault sert de contexte aux sessions futures. On préserve :
 - les décisions et leur raison ;
 - le statut courant et les engagements vivants (deadlines, todos ouverts) ;
 - les faits structurants (chiffres, contraintes, parties prenantes) ;
@@ -29,8 +29,8 @@ Le vault sert de contexte aux personas et aux sessions futures. On préserve :
 - **Périmé** : une information remplacée par une plus récente se remplace, sans empiler.
 - **Bruit** : retirer les étapes intermédiaires sans valeur de contexte, les todos faits depuis
   longtemps et le verbiage.
-- **Historique** : le récit daté ne s'élague jamais. Il vit dans `## Journal`, entrée par entrée,
-  et quitte la fiche par rotation, mot pour mot (section 7). Les sections d'état (Suivi, Décisions,
+- **Historique** : le récit daté ne s'élague jamais. Il vit dans `## Journal`, entrée par entrée
+  (section 7). Les sections d'état (Suivi, Décisions,
   vigilance) ne gardent pas ce récit : elles disent où on en est, et le journal dit comment on y est
   arrivé.
 - **Décision renversée** : quand une nouvelle décision contredit une antérieure, garder une ligne de
@@ -54,7 +54,7 @@ Le registre se tient vrai dans les deux sens, sur joignabilité constatée dans 
 - **Promouvoir ou ajouter** : une source `à brancher` qui répond passe `actif` ; un connecteur
   joignable absent du registre y entre en ligne `actif`.
 - **Ne rien inventer** : ni `usage`, ni schéma de la source ; `accès` seulement si une heuristique
-  d'appel étroit a émergé du sondage. Une source `renvoi 🔒` n'est jamais promue.
+  d'appel étroit a émergé du sondage. Une source `renvoi 🔒` ou `refusée` n'est jamais promue.
 
 ## 5. Veiller sur `30-Resources/`
 
@@ -88,9 +88,9 @@ s'accumule pas.
 | État repéré | Geste |
 |-------------|-------|
 | `statut: envoyé` | Archiver en trace : sortir la fiche de `_drafts/` vers le dossier de son `lien` (projet ou client), passer `statut: archivé`. Le vault garde « ce qui a été communiqué le {date} ». |
-| `statut: en-attente`, `date` de plus de 14 jours environ | Laisser remonter dans le brief (« À valider ») ; ne rien archiver tant que l'humain peut encore agir. |
+| `statut: en-attente`, `date` de plus de 14 jours environ | Le rappeler au compte rendu ; ne rien archiver tant que l'humain peut encore agir. |
 | `statut: en-attente`, `date` de plus de 30 jours environ | Archiver `abandonné` dans `40-Archive/`. Un draft ne se supprime pas sans trace. |
-| `statut: validé`, pas encore envoyé | Ne rien faire ; il attend l'envoi par l'humain, le brief le remonte. |
+| `statut: validé`, pas encore envoyé | Ne rien faire ; il attend l'envoi par l'humain. |
 
 Garde-fous propres aux drafts :
 - Ne pas faire avancer un statut côté humain : ni `en-attente` vers `validé`, ni `validé` vers
@@ -102,18 +102,13 @@ Garde-fous propres aux drafts :
 ## 7. Journal de fiche
 
 Une fiche d'area ou de projet sépare son état courant de son journal. Le journal est la section
-`## Journal` (le nom vient de `JOURNAL_SECTIONS` dans `_Meta/hooks.conf`).
+`## Journal`.
 
 - **Format d'une entrée** : une puce de premier niveau, la date en tête, un titre en gras, puis le
   détail complet en sous-puces : `- **{AAAA-MM-JJ} : {titre}.**`. Une réunion remonte ses vraies
   informations (qui, quoi, chiffres, décisions, suites), pas un résumé de quelques mots. La date
-  ouvre la ligne et porte l'année : une entrée sans elle (date absente, sans année ou placée plus
-  loin dans le titre) reste épinglée dans la fiche pour toujours.
+  ouvre la ligne et porte l'année.
 - **Ordre** : la plus récente en tête de section.
 - **Ajout seul** : une entrée passée ne se réécrit pas, ne se fusionne pas, ne s'élague pas. Une
   correction s'écrit comme une nouvelle entrée datée.
-- **Rotation** : quand la fiche dépasse son budget de taille, `hooks/vault-journal.py` sort les
-  entrées les plus anciennes, à l'identique, vers `{dossier de la fiche}/journal/{slug}-{AAAA}-T{n}.md`
-  et tient l'index `## Journaux` en fin de fiche. Ni ces fichiers ni l'index ne se curent ; on les
-  lit à la demande.
 - **Fiche sans `## Journal`** : la créer avant la première entrée, juste après les sections d'état.

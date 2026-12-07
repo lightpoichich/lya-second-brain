@@ -1,6 +1,6 @@
 # Installer Lya
 
-Cette page mène de l'ajout du plug-in au premier brief.
+Cette page mène de l'ajout du plug-in au premier travail réalisé avec Lya.
 
 ## Avant de commencer
 
@@ -9,9 +9,12 @@ Cette page mène de l'ajout du plug-in au premier brief.
 - Un Mac ou un ordinateur sous Linux. Lya n'a pas été testée sous Windows.
 - git et python3, deux outils gratuits utilisés par les automatismes. Lya vérifie leur présence et propose de les installer sur Mac.
 
-Obsidian, une application de lecture de notes, est facultatif. Aucun connecteur (agenda, messagerie, Notion) n'est requis.
+Obsidian, une application de lecture de notes, est facultatif.
 
-Si vous utilisez déjà Claude, demander dès maintenant [l'export du compte](importer.md#importer-tous-les-projets-claudeai) : l'entretien d'installation part alors de ce que Claude sait déjà de votre activité.
+Deux préparations facultatives réduisent le nombre de questions :
+
+- **Connecter les outils** : dans l'app Claude, ouvrir **Plug-ins**, puis l'onglet **Connecteurs**, et connecter l'agenda, la messagerie et les documents.
+- **Demander l'export Claude** : si vous utilisez déjà Claude, demander [l'export du compte](importer.md#importer-tous-les-projets-claudeai).
 
 ## Ajouter le plug-in
 
@@ -38,17 +41,23 @@ Si vous utilisez déjà Claude, demander dès maintenant [l'export du compte](im
 1. Créer un dossier vide sur l'ordinateur, par exemple `vault` dans le dossier personnel.
 2. Ouvrir une session locale de Claude sur ce dossier, dans l'onglet Code de l'app ou par un terminal. Les sessions cloud ne chargent pas les plug-ins.
 3. Écrire « installe mon second cerveau ».
-4. Répondre à l'entretien sur les projets, les responsabilités et les outils. Claude écrit ensuite un plan dans `00-Inbox/plan-vault.md`.
-5. Relire le plan, demander les corrections, puis écrire « c'est bon, monte le vault ». Les dossiers, les fiches vides et un premier assistant, le Chief of Staff, sont créés.
-6. Accepter ou refuser l'ajout de deux encarts à `~/.claude/CLAUDE.md`, le fichier de consignes que Claude lit dans toutes les sessions. Ils lui permettent de retrouver le vault depuis un autre dossier.
-7. Accepter ou reporter la [reprise de l'historique](importer.md).
+4. Choisir les outils que Lya peut lire, un par un. Elle y lit les éléments récents sans rien modifier ([détail des données lues](confidentialite.md#lecture-des-outils-connectés)).
+5. Corriger la carte proposée : projets, responsabilités, contacts. Répondre ensuite à quelques questions.
+6. Valider la carte. Les fiches sont créées avec les informations validées.
 
-Une installation interrompue après l'écriture du plan reprend à sa relecture : rouvrir le même dossier et écrire à nouveau « installe mon second cerveau ».
+Sans outil connecté, Lya propose de coller un texte ou de lire un dossier, et pose quelques questions de plus.
 
-## Obtenir le premier brief
+## Réaliser un premier travail
 
-1. Ouvrir une session sur le dossier `_personas/cos` du vault.
-2. Écrire « mon brief ». Le brief s'enregistre dans `00-Inbox/briefs/`.
+1. Choisir l'un des travaux proposés, ou en nommer un autre.
+2. Corriger le résultat avec Claude.
+3. Accepter de l'enregistrer comme [routine](routines.md), pour le relancer par une phrase.
+
+À la fin, Lya propose d'ajouter un encart à `~/.claude/CLAUDE.md`, le fichier de consignes que Claude lit dans toutes les sessions. Il permet à Claude de retrouver le vault depuis un autre dossier. Cet ajout est facultatif.
+
+## Reprendre une installation interrompue
+
+Ouvrir une session sur le même dossier et écrire « reprends l'installation ». C'est aussi la marche à suivre quand un outil vient d'être connecté et que Claude ne le voit pas encore.
 
 ## Activer la mise à jour automatique
 

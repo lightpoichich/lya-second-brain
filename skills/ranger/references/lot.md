@@ -33,9 +33,7 @@ Lire `_Meta/Schema.md`, `governance.md`, `sources.md` et la carte des projets et
 
 1. **Règles du lot** d'abord : périmètre et fenêtre de temps, correspondances générales (« tout
    `Clients/Acme/` vers [[acme]] », « les conversations du projet Claude Refonte vers [[refonte-site]] »).
-   Elles évitent de trancher ligne par ligne. Lancé par la phase 3 d'`installer`, le lot arrive avec
-   des règles pré-remplies depuis le plan (rapprochement par le nom, à valider) : les relire plutôt
-   que les réécrire.
+   Elles évitent de trancher ligne par ligne.
 2. **Chaque ligne `à décider`** : ouvrir l'élément (titre, premières lignes, échantillon pour un gros
    fichier) et remplir action et destination.
 
@@ -80,8 +78,6 @@ l'emporte.
 
 ## 5. Clore
 
-- Fiches allongées par la distillation : `vault-journal.py check`, puis rotation des fiches écrites
-  si `JOURNAL_ROTATION=1` (`sync-vault/references/mode-vault.md`).
 - Commit git du vault, avec l'identifiant du lot dans le message.
 - Section `## Bilan` en tête du manifeste : éléments par action, erreurs, fiches touchées. Dans la
   conversation, la même chose en cinq lignes au plus.

@@ -2,8 +2,7 @@
 name: sync-vault
 description: >-
   Met à jour et consolide les fiches du vault à partir de la conversation en cours. Depuis le vault :
-  décisions, statuts, todos, sections « À répercuter », sas 00-Inbox/_drafts/ et mémoire native de
-  Claude Code. Depuis un dossier de travail relié à un projet, dépôt de code ou dossier sans git : la
+  décisions, statuts, todos, sections « À répercuter » et sas 00-Inbox/_drafts/. Depuis un dossier de travail relié à un projet, dépôt de code ou dossier sans git : la
   seule fiche projet, le reste déposé en « À répercuter ». Agit sans validation et réécrit plutôt
   qu'empiler. S'utilise quand l'utilisateur dit « sync le vault », « sync le projet », « mets à jour
   la fiche projet », « répercute ce qu'on a décidé », ou sur rappel du hook Stop en fin de tour.
@@ -19,8 +18,8 @@ projet.
 - La conversation en cours : décisions, statuts, todos, faits et contacts nouveaux. C'est le signal
   premier dans les deux modes.
 - Le mode et la fiche rendus par `hooks/vault-resolve.py`.
-- En mode vault : les sections `## À répercuter` des fiches projet, le sas `00-Inbox/_drafts/`,
-  `30-Resources/` et le dossier mémoire de Claude Code. En mode projet : la fiche résolue et, dans
+- En mode vault : les sections `## À répercuter` des fiches projet, le sas `00-Inbox/_drafts/`
+  et `30-Resources/`. En mode projet : la fiche résolue et, dans
   un dépôt git, son historique.
 
 ## Procédure
@@ -63,17 +62,15 @@ rien écrire.
   réécrire sont autorisés ; empiler ne l'est pas.
 - Règle du doute : un élément dont l'importance est incertaine se garde.
 - Pas de fiche inventée : sans fiche résolue en mode projet, proposer `structurer`.
-- Le sensible 🔒 ne se copie ni dans une fiche, ni dans « À répercuter », ni en mémoire ; renvoi
+- Le sensible 🔒 ne se copie ni dans une fiche, ni dans « À répercuter » ; renvoi
   seulement (`governance.md`).
 - Respecter le contrat de `_Meta/Schema.md` pour tout frontmatter touché.
 
 ## Références
 - `references/mode-vault.md` : procédure depuis le vault (sections « À répercuter », sas des drafts,
-  `30-Resources/`, mémoire native).
+  `30-Resources/`).
 - `references/mode-projet.md` : procédure depuis un dossier de travail relié (la fiche projet seule,
   historique git s'il existe, dépôt dans « À répercuter »).
 - `references/curation.md` : quoi intégrer, garder et élaguer ; registre des sources ; veille de
   `30-Resources/` ; curation des drafts avec ses seuils.
-- `references/memoire-claude-code.md` : où vit la mémoire native, comment vérifier qu'elle est
-  active, quoi y distiller, plafond de rappel.
 - `ranger/references/classement.md` : frontmatter, liens, renvoi plutôt que copie.

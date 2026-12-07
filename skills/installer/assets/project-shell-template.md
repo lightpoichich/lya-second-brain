@@ -19,4 +19,5 @@ tags: [project]
 
 ## Décisions
 
-<!-- Fiche générée à l'installation ; le suivi entre par l'usage. Sous-dossiers : voir _Meta/Schema.md. -->
+## Journal
+
