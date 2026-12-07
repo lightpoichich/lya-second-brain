@@ -2,9 +2,9 @@
 
 ## Contrôler le vault chaque mois
 
-Claude rappelle le contrôle quand le dernier date de plus de 30 jours.
+Claude rappelle le contrôle après 30 jours, au démarrage dans l'onglet Code et le terminal, ou dans la réponse à « fais le point ».
 
-1. Ouvrir une session dans le vault et écrire « audit du vault ». Claude relève les liens cassés, les projets à clore, les domaines inactifs, les routines à corriger et les fiches trop lourdes, puis écrit un rapport dans `00-Inbox/`.
+1. Ouvrir une session dans le vault et écrire « vérifie mon espace ». Claude relève les liens cassés, les projets à clore, les domaines inactifs, les routines à corriger et les fiches trop lourdes, puis écrit un rapport dans `00-Inbox/`.
 2. Valider les corrections simples en une fois, les autres une par une.
 
 ## Installer une nouvelle version
@@ -17,9 +17,9 @@ Avec la [mise à jour automatique](installer.md#activer-la-mise-à-jour-automati
 
 ## Mettre le vault à niveau
 
-Une nouvelle version peut améliorer les règles et les réglages posés dans le vault. Claude le signale au démarrage.
+Une nouvelle version peut améliorer les règles et les réglages posés dans le vault. Claude le signale au démarrage, dans l'onglet Code et le terminal.
 
-1. Ouvrir une session dans le vault et écrire « mets mon vault à niveau ».
+1. Ouvrir le dossier du vault dans l'onglet Code de l'app ou dans un terminal, et écrire « mets mon vault à niveau ».
 2. Lire les changements proposés et les valider.
 
 - Un fichier jamais modifié est remplacé. Une copie de l'ancien est gardée hors du vault.
@@ -27,6 +27,8 @@ Une nouvelle version peut améliorer les règles et les réglages posés dans le
 - Les routines ne sont pas modifiées.
 
 ## Changer les réglages
+
+Ces réglages concernent les automatismes de l'onglet Code et du terminal.
 
 Les réglages sont dans `_Meta/hooks.conf`, une ligne `CLÉ=valeur` par réglage. Claude les modifie sur demande.
 

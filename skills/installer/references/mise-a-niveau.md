@@ -7,6 +7,9 @@ fiche `_Meta/installation.md`.
 Sont gérés : `_Meta/hooks.conf`, les blocs `carte` et `regles` du `CLAUDE.md` racine, le bloc
 `conventions` de `_Meta/Schema.md`. Le texte hors des balises `socle second-cerveau` n'est jamais touché.
 
+Elle se fait dans l'onglet Code ou un terminal : dans une conversation de l'app, le script ne voit pas le dossier. Le
+dire et indiquer comment ouvrir le dossier dans l'onglet Code.
+
 ## 1. Dresser l'état
 
 ```bash
@@ -30,6 +33,9 @@ Un ajout refusé se note par `vault-upgrade.py accept --vault "{vault}" --apply 
 Pour chaque unité à revoir : montrer ce que la version apporte et ce que l'utilisateur avait changé,
 proposer un texte qui garde les deux, écrire sur accord, puis `accept`. Garder sa version est un choix
 valable, à noter aussi par `accept`.
+
+Un vault sans `_Meta/activite.md` : proposer l'entretien (`references/entretien.md`), sans les réglages déjà
+faits, puis créer la fiche depuis son gabarit et ajouter son import au `CLAUDE.md`, sur accord.
 
 ## 4. Rendre compte
 Ce qui a changé et où le voir, en quelques lignes.

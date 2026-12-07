@@ -23,6 +23,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-inventory.py" scan "{source}" --vault
 - Le script rend un résumé (éléments par type, déjà dans le vault, doublons, vides, trop lourds,
   sensibles probables), écrit `inventaire.json` dans le dossier du lot et le squelette du manifeste.
   Un manifeste existant n'est jamais réécrit : c'est l'état du lot.
+- Dans une conversation de l'app, le script ne voit pas le dossier de l'utilisateur : copier la source dans l'espace
+  de travail de la session, lancer le script sans `--vault` ni `--manifeste`, puis écrire le manifeste dans le vault avec
+  les outils de fichiers. Les éléments déjà importés se repèrent par leur clé `source`.
 - Sans `CLAUDE_PLUGIN_ROOT`, le script n'est pas joignable. Pour un dossier de moins de 50 éléments,
   inventorier par `Glob` et écrire le manifeste à la main, mêmes colonnes, clés
   `{label}:{chemin relatif}`. Pour une archive ou un export Claude.ai, le signaler et s'arrêter.
@@ -65,7 +68,7 @@ Ordre : contenants à créer (`structurer`, invariants tirés des sources, « à
 l'emporte.
 
 - **Copier** : `references/classement.md`. Frontmatter du type cible avec `source: "{clé}"` et
-  `created: {date de l'élément}` ; le hook d'écriture garde un `created` fourni et date `updated` du
+  `created: {date de l'élément}` ; `updated` reçoit la date du
   jour.
 - **Distiller** : intégrer à la fiche cible selon `sync-vault/references/curation.md` (sections 1 à
   3 et 7) : l'état remplace le périmé, une décision garde sa date et sa raison, le récit daté entre

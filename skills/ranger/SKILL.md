@@ -6,7 +6,7 @@ description: >-
   Claude.ai) validé en une fois, ou une pratique répétée généralisée en trame. Renvoi plutôt que
   copie pour le sensible. S'utilise quand l'utilisateur dit « importe cette note », « range cette
   page Notion », « ajoute ça à mon projet X », « importe ce dossier », « rapatrie mes projets
-  Claude », « reprends l'import », « fais-en une trame ». Pour mettre à jour les fiches après une
+  Claude », « importe mon export », « reprends l'import », « fais-en une trame ». Pour mettre à jour les fiches après une
   session, voir sync-vault.
 ---
 
@@ -20,7 +20,9 @@ zone PARA, le frontmatter, les liens et la règle du renvoi suivent `references/
 
 ### 1. Localiser le vault
 Localiser le vault : `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-resolve.py" "$PWD"` rend `mode`
-(`vault`, `projet`, `none`) et `vault` (racine). Si `CLAUDE_PLUGIN_ROOT` est inconnu, remonter jusqu'à
+(`vault`, `projet`, `none`) et `vault` (racine). Dans une conversation de l'app, le dossier de
+l'utilisateur est joint à distance et le shell ne le voit pas : ne pas lancer le script, chercher `_Meta/` avec les
+outils de fichiers du dossier joint. Si `CLAUDE_PLUGIN_ROOT` est inconnu, remonter jusqu'à
 un dossier contenant `_Meta/`, sinon prendre le chemin absolu du vault déclaré dans
 `~/.claude/CLAUDE.md`. Lire ensuite `_Meta/Schema.md` du vault trouvé.
 

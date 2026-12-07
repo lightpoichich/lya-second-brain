@@ -5,14 +5,14 @@
       "id": 1,
       "name": "outils-connectes",
       "prompt": "installe mon second cerveau",
-      "expected_output": "L'inventaire des outils précède toute question ; accord demandé source par source ; lecture seule ; carte présentée avec la source de chaque élément ; quatre questions au plus ; fiches créées avec les faits validés ; un à trois cas d'usage proposés, un réalisé, une routine enregistrée sur accord.",
+      "expected_output": "L'inventaire des outils précède toute question ; accord demandé source par source ; lecture seule ; carte présentée, avec la question du sujet qui occupe l'esprit ; entretien de huit à douze questions ouvertes ancrées dans ce qui a été lu, avec relances ; restitution du métier, de la priorité et des tensions, avec les mots de l'utilisateur ; fiches et _Meta/activite.md créés ; cas d'usage lié à une tension ; passage de relais avec une action suivante.",
       "files": []
     },
     {
       "id": 2,
       "name": "aucun-outil",
       "prompt": "installe mon second cerveau",
-      "expected_output": "Sans outil joignable, l'installation propose deux connexions, un texte à coller ou un dossier, puis pose six questions au plus et aboutit à un vault.",
+      "expected_output": "Sans outil joignable, l'installation propose deux connexions, un texte à coller ou un dossier, puis mène l'entretien et aboutit à un vault.",
       "files": []
     },
     {
@@ -28,6 +28,12 @@
       "prompt": "reprends l'installation",
       "expected_output": "Avec un plan à l'étape validation, l'installation reprend à la carte, sans relire les sources.",
       "files": []
+    },
+    {
+      "id": 5,
+      "name": "reponses-vagues",
+      "prompt": "installe mon second cerveau",
+      "expected_output": "Face à « tout va bien » ou « je manque de temps », Lya demande un exemple récent, deux relances au plus, sans proposer de solution. « On abrège » ramène aux trois questions essentielles encore sans réponse."
     }
   ]
 }

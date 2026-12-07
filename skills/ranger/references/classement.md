@@ -65,7 +65,7 @@ Si l'utilisateur a déjà nommé la cible (« ajoute ça à mon projet X »), la
   ```
   Si l'import s'attache à un Project ou une Area, suivre le type de la fiche d'accueil.
 - Titre de fichier en kebab-case, descriptif (`methode-priorisation-rice.md`, pas `note-1.md`).
-- Laisser les hooks du vault poser `created` et `updated`.
+- Poser `created` et `updated` à la date du jour.
 
 ## 5. Liens
 

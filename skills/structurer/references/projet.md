@@ -39,8 +39,8 @@ Demander à l'utilisateur, en une fois, ce qui remplit le frontmatter `type: pro
 ### 4. Poser le shell et relier le dossier de travail
 - Créer `10-Projects/{slug}/` et la fiche `10-Projects/{slug}/{slug}.md`, jamais à plat.
 - Frontmatter `type: project` rempli avec les invariants de l'étape 2 : `status: active`,
-  `deadline`, `livrable`, `parties-prenantes`, `area: "[[{area}]]"`, `tags: [project]`. Les hooks du
-  vault posent `created` et `updated`.
+  `deadline`, `livrable`, `parties-prenantes`, `area: "[[{area}]]"`, `tags: [project]`. Poser `created` et
+  `updated` à la date du jour.
 - Corps : titre, une ligne de résumé, puis quatre sections vides : `## Objectif`, `## Suivi`,
   `## Décisions`, `## Journal`.
 - Relier le dossier de travail noté à l'étape 1 : suivre la checklist de

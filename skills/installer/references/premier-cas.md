@@ -4,17 +4,18 @@ But : finir l'installation sur un travail réel, utile cette semaine, que Lya sa
 
 ## 1. Proposer jusqu'à trois cas
 
-Partir des « Travaux répétés » du plan, de l'agenda et des échéances. Un bon premier cas remplit les
+Partir de « Ce qui coince » et de la priorité, puis des travaux répétés, de l'agenda et des échéances. Le
+cas recommandé soulage une tension racontée pendant l'entretien, quand l'une d'elles s'y prête. Un bon premier cas remplit les
 cinq conditions :
 
 - un travail réel, attendu dans les prochains jours ;
 - qui reviendra ;
-- dont les sources sont joignables maintenant ;
+- dont les sources sont joignables, ou qu'il peut fournir en cinq minutes : un fichier, une dictée ;
 - dont l'utilisateur peut juger le résultat tout de suite ;
 - sans donnée 🔒.
 
 Présenter chaque cas en une ligne concrète : « Préparer ton point avec Claire Martin jeudi, à partir
-de vos deux derniers échanges ». Recommander le premier et dire pourquoi ;
+de vos deux derniers échanges ». Recommander le premier et dire à quelle difficulté il répond ;
 quand un seul s'impose, ne proposer que lui. L'utilisateur peut en
 nommer un autre.
 
@@ -32,11 +33,13 @@ Le tri de la messagerie et le brief quotidien ne se proposent pas d'office : le 
 ## 2. Réaliser
 
 1. Le choix du cas vaut accord : commencer. Seule une source jamais accordée se demande.
-2. Produire une première version, puis demander : « Qu'est-ce que tu changerais ? ».
-3. Corriger jusqu'à ce qu'elle soit utilisable. Noter chaque correction : elle fait la routine.
+2. Produire une première version, à sa façon (`_Meta/activite.md`) et sur le modèle du document qu'il a
+   montré, puis demander : « Qu'est-ce que tu changerais ? ».
+3. Une réponse vague (« ça va ») : pointer un choix précis du texte et demander s'il l'aurait écrit ainsi.
+   Corriger jusqu'à ce qu'elle soit utilisable. Noter chaque correction : elle fait la routine.
 
 Ce qui part vers quelqu'un se dépose dans `00-Inbox/_drafts/` (type `draft`) ; rien n'est envoyé. Le
-reste se range dans le vault : une préparation de rendez-vous dans `meetings/` du projet, type `note`.
+reste se range dans le vault : une préparation de rendez-vous dans `meetings/` du projet, type `meeting`.
 
 Si une source manque ou si le résultat ne convient pas après trois corrections, proposer un autre cas.
 

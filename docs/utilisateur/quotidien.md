@@ -2,6 +2,17 @@
 
 Les demandes se font en langage courant. Les phrases entre guillemets sont des exemples ; une formulation proche fonctionne aussi.
 
+## Retrouver Lya
+
+Ouvrir une conversation de Claude sur le dossier du vault. Une conversation sans ce dossier, sur le web ou le téléphone, n'a pas accès aux fiches.
+
+## Faire le point
+
+1. Écrire « fais le point », ou « fais le point sur Acme » pour un seul projet.
+2. Choisir l'une des actions proposées.
+
+Claude relit les outils autorisés depuis la dernière fois, sans rien y modifier, et met les fiches à jour. C'est le moyen d'y faire entrer ce qui s'est passé dans la messagerie, l'agenda et les réunions.
+
 ## Lancer une routine
 
 Écrire la phrase de la routine, par exemple « prépare mon prochain rendez-vous ». La création est décrite dans [Créer des routines](routines.md).
@@ -38,9 +49,9 @@ En fin de session, Claude met à jour cette fiche seule. Ce qui concerne d'autre
 
 ## Mettre à jour les fiches
 
-Claude reporte de lui-même les décisions, les statuts, les tâches et les contacts dans les fiches, après au moins 20 minutes d'échange. Quand rien n'a changé, il répond « Rien à répercuter. ».
+Claude note dans les fiches les décisions, les échéances et les contacts que vous annoncez, puis l'indique : « Noté dans Acme. ». Après un long échange, écrire « mets à jour mes fiches » pour vérifier que rien n'a été oublié. Fermer la conversation n'enregistre rien de plus.
 
-Pour lancer la mise à jour à tout moment, écrire « sync le vault ».
+Dans l'onglet Code et le terminal, une mise à jour complète se lance aussi d'elle-même après au moins 20 minutes d'échange. Quand rien n'a changé, il répond « Rien à répercuter. ».
 
 ## Réutiliser une méthode
 

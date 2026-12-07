@@ -4,8 +4,10 @@ description: >-
   Met à jour et consolide les fiches du vault à partir de la conversation en cours. Depuis le vault :
   décisions, statuts, todos, sections « À répercuter » et sas 00-Inbox/_drafts/. Depuis un dossier de travail relié à un projet, dépôt de code ou dossier sans git : la
   seule fiche projet, le reste déposé en « À répercuter ». Agit sans validation et réécrit plutôt
-  qu'empiler. S'utilise quand l'utilisateur dit « sync le vault », « sync le projet », « mets à jour
-  la fiche projet », « répercute ce qu'on a décidé », ou sur rappel du hook Stop en fin de tour.
+  qu'empiler. S'utilise quand l'utilisateur dit « mets à jour mes fiches », « sync le vault », « sync le projet », « mets à jour
+  la fiche projet », « répercute ce qu'on a décidé », ou sur rappel du hook Stop en fin de tour. S'utilise aussi
+  sans demande, dans une conversation qui a accès à un vault (dossier contenant _Meta/), dès que
+  l'utilisateur annonce une décision, une échéance, un avancement, un engagement ou un contact.
 ---
 
 # Sync vault
@@ -29,6 +31,11 @@ projet.
 `none`), `vault` (racine), `sheet` (fiche projet), `repo` (remote `origin`, vide hors dépôt git),
 `subpath` et `match`.
 
+Dans une conversation de l'app, le dossier de
+l'utilisateur est joint à distance et le shell ne le voit pas : ne pas lancer le script, chercher `_Meta/` avec les
+outils de fichiers du dossier joint. Un `_Meta/` trouvé ainsi
+donne le mode vault.
+
 Si `CLAUDE_PLUGIN_ROOT` est inconnu, appliquer la règle décrite dans la docstring du script :
 - dans le vault : un ancêtre du dossier contient `_Meta/` ;
 - sinon, vault : cibles des `@imports` du `CLAUDE.md` du dossier, sinon chemin absolu déclaré dans
@@ -50,12 +57,22 @@ Pour chaque fiche écrite : intégrer les faits nouveaux à la bonne section, re
 fusionner les redites, élaguer le bruit en préservant décisions et raison, statut courant,
 engagements vivants et wikilinks. Quoi intégrer, garder et élaguer : `references/curation.md`,
 sections 1 à 3. Le récit daté (réunion, avancement, échange) ne s'élague pas : il entre complet en
-tête de `## Journal`, en ajout seul (`curation.md`, section 7). Les hooks du vault posent `updated`.
+tête de `## Journal`, en ajout seul (`curation.md`, section 7). Poser `updated` à la date du jour.
 
 ### 4. Rendre compte
 Résumer après coup, avec le contenu que la référence du mode demande. Si rien de substantiel n'a
 bougé et qu'aucune fiche n'a besoin d'être allégée, répondre seulement « Rien à répercuter. » et ne
 rien écrire.
+
+## Noter au fil de la conversation
+Les conversations de l'app n'ont pas de rappel automatique, et fermer une conversation n'enregistre rien. Quand
+l'utilisateur annonce une décision, une échéance, un avancement, un engagement ou un contact :
+- traiter d'abord sa demande, puis écrire le fait dans la fiche concernée, avec sa raison ; une fiche, quelques lignes,
+  sans le reste de la procédure ;
+- le dire en fin de réponse, en une ligne : « Noté dans {projet}. » ;
+- regrouper les faits d'un même message. Ne pas noter une hypothèse, une question ni ce qui est déjà dans la fiche ;
+- aucune fiche ne correspond, ou deux conviennent : le demander en une phrase ;
+- « ne note pas ça » vaut pour toute la conversation sur ce sujet.
 
 ## Garde-fous
 - Autonome : décider et écrire sans validation préalable, rendre compte après. Écraser, fusionner et

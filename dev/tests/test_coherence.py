@@ -7,7 +7,7 @@ import os, re, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REMOVED = re.compile(r"_personas|\bpersonas?\b|brief-du-jour|\bcos\b|Chief of Staff|vault-(?:memory|journal|approve)|"
-                     r"JOURNAL_|MEMORY_M|`assistants`|entretien\.md|langue-dirigeant|derivation", re.I)
+                     r"JOURNAL_|MEMORY_M|`assistants`|langue-dirigeant|derivation", re.I)
 
 
 def files(*tops):

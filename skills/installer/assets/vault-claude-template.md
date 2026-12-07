@@ -16,7 +16,7 @@ professionnelle X uniquement ; le perso vit dans un vault séparé »}.
 - `30-Resources/` : référentiel réutilisable, `contacts/` et `references-externes/` (renvois).
 - `40-Archive/` : clôturé ; on déplace, on ne supprime pas.
 - `_Meta/` : `Schema.md` (contrat frontmatter), `governance.md` (règles d'accès et isolation),
-  `sources.md` (outils connectés), `hooks.conf` (réglages des automatismes).
+  `sources.md` (outils connectés), `activite.md` (métier, priorité, ce qui coince), `hooks.conf` (réglages des automatismes).
 - `.claude/skills/` : les routines, tenues par `routines`.
 
 ## Conventions
@@ -36,18 +36,22 @@ professionnelle X uniquement ; le perso vit dans un vault séparé »}.
   techniques sont OK, je m'y retrouve}.
 - **Longueur** : {va à l'essentiel, listes courtes | développe, explique le pourquoi}.
 - **Décision** : {propose, je valide | décide et agis, dis-moi après | informe-moi seulement}.
-- **Registre** : {sobre et factuel | chaleureux} · {tutoiement | vouvoiement} · {acquiesce |
-  challenge mes décisions}.
+- **Registre** : {sobre et factuel | chaleureux} · {tutoiement | vouvoiement} · {challenge mes
+  décisions | acquiesce}.
 
 <!-- socle second-cerveau : début regles -->
 ## Règle de travail
+Noter au fil de la conversation les décisions, échéances, avancements, engagements et contacts annoncés, dans la
+fiche concernée (`sync-vault`), et le dire en une ligne.
+Avant un travail de fond, lire `_Meta/activite.md` : il dit la priorité, la façon de faire et ce qui coince.
+Dire quand une demande s'écarte de la priorité ou contredit une fiche.
 Le contenu entre par l'usage : Claude met les fiches à jour, les notes externes entrent quand un
 besoin se présente. Rien n'est inventé ; une section sans information reste vide.
 Une fiche tient son état courant dans ses sections et son récit daté dans `## Journal`, en ajout
 seul (convention « État et journal » du Schema) : rien ne s'y résume ni ne s'y perd.
 
 ## Garde-fous automatiques
-Les automatismes du plugin veillent sur le vault ; rien à lancer (réglages : `_Meta/hooks.conf`).
+Dans l'onglet Code et le terminal, les automatismes du plugin veillent sur le vault ; rien à lancer (réglages : `_Meta/hooks.conf`).
 - **Au démarrage** : un bilan rapide s'il y a de quoi (Inbox qui traîne, notes sans `type`,
   contrôle mensuel à faire, mise à niveau disponible).
 - **Quand une note est écrite** : dates `created`/`updated` posées seules ; rappel si frontmatter
@@ -62,3 +66,4 @@ Ce sont des rappels et de petites corrections sans risque, pas des blocages.
 @_Meta/Schema.md
 @_Meta/governance.md
 @_Meta/sources.md
+@_Meta/activite.md

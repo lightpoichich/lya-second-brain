@@ -4,7 +4,7 @@ description: >-
   Contrôle technique d'un vault Obsidian PARA : wikilinks cassés, orphelines, frontmatter hors
   Schema, nommage, Inbox stale, projets à archiver, areas mortes, routines cassées, fiches
   trop lourdes. Produit un rapport daté dans 00-Inbox/ puis propose le
-  traitement par lots, sans écrire avant validation. S'utilise quand l'utilisateur dit « audit du
+  traitement par lots, sans écrire avant validation. S'utilise quand l'utilisateur dit « vérifie mon espace », « audit du
   vault », « fais le ménage », « c'est le bazar », « cette fiche est trop lourde », ou sur rituel mensuel. Pour répercuter la session en cours, voir sync-vault.
 ---
 
@@ -26,7 +26,9 @@ Trois phases séparées : détecter en lecture seule, rapporter dans un fichier,
 
 ### 1. Localiser le vault et détecter
 Localiser le vault : `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-resolve.py" "$PWD"` rend `mode`
-(`vault`, `projet`, `none`) et `vault` (racine). Si `CLAUDE_PLUGIN_ROOT` est inconnu, remonter jusqu'à
+(`vault`, `projet`, `none`) et `vault` (racine). Dans une conversation de l'app, le dossier de
+l'utilisateur est joint à distance et le shell ne le voit pas : ne pas lancer le script, chercher `_Meta/` avec les
+outils de fichiers du dossier joint. Si `CLAUDE_PLUGIN_ROOT` est inconnu, remonter jusqu'à
 un dossier contenant `_Meta/`, sinon prendre le chemin absolu du vault déclaré dans
 `~/.claude/CLAUDE.md`. Lire ensuite `_Meta/Schema.md` du vault trouvé : il fixe les types et les
 champs requis.
