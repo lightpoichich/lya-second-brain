@@ -14,6 +14,8 @@ tags: [area]
 ## Objets récurrents
 <!-- {objets récurrents repris du plan, à matérialiser en fiches au fil de l'usage} -->
 
+## Projets
+
 ## Notes
 
-<!-- Fiche générée à l'installation ; le contenu entre par l'usage. -->
+## Journal

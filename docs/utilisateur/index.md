@@ -6,10 +6,10 @@ Public : dirigeants, managers et consultants qui utilisent l'app Claude ou Claud
 
 ## Pages de l'aide
 
-- [Installer Lya](installer.md) : ajouter le plug-in, créer le vault, obtenir le premier brief.
-- [Utiliser Lya au quotidien](quotidien.md) : brief du matin, rangement, projets, mise à jour des fiches.
+- [Installer Lya](installer.md) : ajouter le plug-in, créer le vault, réaliser un premier travail.
+- [Utiliser Lya au quotidien](quotidien.md) : routines, rangement, projets, mise à jour des fiches.
 - [Importer des documents et des projets](importer.md) : notes, dossiers entiers, projets Claude.ai.
-- [Créer des assistants](assistants.md) : ajouter un assistant spécialisé et lui apprendre une routine.
+- [Créer des routines](routines.md) : apprendre à Claude un travail qui revient.
 - [Contrôler et mettre à jour le vault](entretenir.md) : contrôle mensuel, nouvelles versions, réglages.
 - [Comprendre l'organisation du vault](comprendre.md) : rôle de chaque dossier et façon dont Claude s'y repère.
 - [Protéger les données](confidentialite.md) : où vont les notes et ce que Claude en lit.

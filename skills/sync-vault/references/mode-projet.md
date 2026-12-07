@@ -23,8 +23,7 @@ vault).
 - `## Suivi` : l'état courant en quelques lignes datées (où on en est, prochain pas, blocage).
   Remplacer, ne pas empiler ; le `## Suivi` décrit l'état courant, pas l'historique des sessions.
 - `## Journal` : une entrée datée et complète en tête, pour le récit de la session (ce qui a été
-  fait, constaté, échangé). Ajout seul, format de `curation.md`, section 7. Pas de rotation dans ce
-  mode : le passage suivant depuis le vault s'en charge.
+  fait, constaté, échangé). Ajout seul, format de `curation.md`, section 7.
 - `## Décisions` : une ligne par décision nouvelle, avec la raison. Les décisions existantes ne
   bougent pas, sauf revirement explicite.
 - Todos : cocher le fait, ajouter le né, retirer le périmé.
@@ -40,19 +39,12 @@ une ligne par item, datée, cible en `[[wikilink]]` : « {date} · [[client]] : 
 (rôle) », « {date} · [[tech]] : pattern Y à capitaliser ». Le mode vault la traite et la vide à son
 prochain passage.
 
-## 5. Trier la frontière de la mémoire
-Lancer `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-memory.py" check --vault {vault}` depuis le dossier
-courant, puis appliquer le tri de frontière de `memoire-claude-code.md` : préférence transversale en
-« À répercuter », fait d'état dans la fiche projet, sensible retiré après `vault-memory.py backup`.
-Aucune autre mémoire n'est supprimée ni réécrite.
-
-## 6. Rendre compte
-Trois lignes au plus : ce qui a été mis à jour dans la fiche, ce qui a été déposé « À répercuter »
-(mémoire comprise), le `repo:` posé le cas échéant, le sensible retiré de la mémoire avec le chemin
-de la sauvegarde.
+## 5. Rendre compte
+Trois lignes au plus : ce qui a été mis à jour dans la fiche, ce qui a été déposé « À répercuter »,
+le `repo:` posé le cas échéant.
 
 ## Garde-fous
 - Une seule fiche, `sheet`. Fiche client, area, ressource, draft : une ligne dans « À répercuter »,
-  pas d'écriture directe. Mémoire de Claude Code : le seul geste permis est le retrait du sensible.
+  pas d'écriture directe.
 - Le commit n'est pas la vérité : la conversation prime, un changement non commité est « en cours »,
   pas « fait ».

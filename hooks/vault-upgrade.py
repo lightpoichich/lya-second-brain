@@ -13,9 +13,6 @@ Unités gérées. Une unité est un fichier copié tel quel à l'installation, o
 généré depuis le plan. Le texte hors balises n'est jamais lu ni touché.
   - copie : `_Meta/hooks.conf`, posé aussi dans un vault qui ne l'a jamais eu ;
   - bloc  : `CLAUDE.md` racine, `_Meta/Schema.md`.
-La persona Chief of Staff (`_personas/cos/`, brief compris) appartient à l'utilisateur dès l'installation, comme tout
-`_personas/` : elle se personnalise dès l'usage. Gérée jusqu'à la 5.2.x, ses empreintes héritées sortent de la fiche
-d'installation sans signal.
 
 La fiche d'installation garde, par unité, l'empreinte du gabarit intégré : celui posé à l'installation, ou celui retenu
 par la dernière fusion (`accept`). Trois cas décident sans copie de référence dans le vault :
@@ -46,30 +43,12 @@ BLOCK_FILES = [
     ("CLAUDE.md", "vault-claude-template.md"),
     ("_Meta/Schema.md", "schema-template.md"),
 ]
-# Préfixes rendus à l'utilisateur : une empreinte héritée sous l'un d'eux est ignorée à la lecture de la fiche
-# d'installation, puis retirée à sa prochaine écriture.
-RELEASED = ("_personas/",)
 # Effet d'un ajout, montré dans le plan avant le go : poser un fichier de réglages change le comportement du vault.
 EFFECTS = {
-    "_Meta/hooks.conf": "réglages par défaut des automatismes, dont la rotation des journaux de fiche "
-                        "(JOURNAL_ROTATION=1) ; refus durable par `accept`",
+    "_Meta/hooks.conf": "réglages par défaut des automatismes ; refus durable par `accept`",
 }
 BLOCK_RE = re.compile(r"<!-- socle second-cerveau : début ([a-z0-9-]+) -->\n(.*?)<!-- socle second-cerveau : fin \1 -->",
                       re.S)
-
-# Noms de skills retirés et leur remplaçant, repris de skills/audit-vault/references/checks.md (table « Skills
-# retirés du plugin ») ; dev/tests/test_vault_upgrade.py vérifie que les deux tables concordent.
-RETIRED = {
-    "sync-repo": "sync-vault",
-    "nouveau-projet": "structurer",
-    "gerer-area": "structurer",
-    "import-note": "ranger",
-    "extraire-trame": "ranger",
-    "kickstart-persona": "assistants",
-    "vault-skill-creator": "assistants",
-    "interview-vault": "/lya:installer",
-    "kickstart-vault": "/lya:installer",
-}
 
 LABELS = {
     "a-jour": "à jour",
@@ -131,7 +110,7 @@ def load_stamp(vault):
         data = json.loads(m.group(1)) if m else {}
     except ValueError:
         data = {}
-    data["unites"] = {k: v for k, v in (data.get("unites") or {}).items() if not k.startswith(RELEASED)}
+    data["unites"] = dict(data.get("unites") or {})
     data.setdefault("migrations", [])
     return data
 
@@ -140,7 +119,7 @@ def render_stamp(data):
     today = dt.date.today().isoformat()
     body = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
     return (f"---\ntype: moc\ntopic: installation\nupdated: {today}\n---\n\n"
-            "# Installation du plugin second-cerveau\n\n"
+            "# Installation de Lya\n\n"
             "> Tenu par `vault-upgrade.py`, à ne pas modifier à la main. Il sert à la mise à niveau du vault : pour\n"
             "> chaque fichier ou bloc posé par l'installation, l'empreinte du gabarit intégré.\n\n"
             f"- Version du plugin intégrée : {data.get('version') or 'inconnue'}\n"
@@ -230,146 +209,9 @@ def survey(vault, stamp):
 
 # ---------- migrations
 
-def _procedure_files(vault):
-    """`CLAUDE.md` racine, `CLAUDE.md` des personas, fichiers markdown des skills du vault ; une fois par
-    fichier réel (une persona peut lier le skill d'une autre), jamais hors du vault."""
-    real_vault = os.path.realpath(vault)
-    cands = [os.path.join(vault, "CLAUDE.md")]
-    personas = os.path.join(vault, "_personas")
-    if os.path.isdir(personas):
-        for p in sorted(os.listdir(personas)):
-            cands.append(os.path.join(personas, p, "CLAUDE.md"))
-    roots = [os.path.join(vault, ".claude", "skills")]
-    if os.path.isdir(personas):
-        roots += [os.path.join(personas, p, ".claude", "skills") for p in sorted(os.listdir(personas))]
-    for r in roots:
-        for root, dirs, files in os.walk(r, followlinks=True):
-            dirs.sort()
-            cands += [os.path.join(root, f) for f in sorted(files) if f.endswith(".md")]
-    seen, out = set(), []
-    for c in cands:
-        real = os.path.realpath(c)
-        if os.path.isfile(real) and real.startswith(real_vault + os.sep) and real not in seen:
-            seen.add(real)
-            out.append(real)
-    return out
-
-
-def _rename_hits(text):
-    return {old: text.count(f"`{old}`") for old in RETIRED if f"`{old}`" in text}
-
-
-def check_skill_names(vault):
-    hits = []
-    for p in _procedure_files(vault):
-        found = _rename_hits(read(p) or "")
-        if found:
-            hits.append({"fichier": os.path.relpath(p, os.path.realpath(vault)), "noms": found})
-    return hits
-
-
-def _rewrite_names(text):
-    for old, rep in RETIRED.items():
-        text = text.replace(f"`{old}`", f"`{rep}`")
-    return text
-
-
-# Hooks recopiés dans le vault par `kickstart-vault` jusqu'à la 2.6.x : depuis la 2.7.0, le plugin les fournit, et une
-# copie locale les fait tourner deux fois dans une session lancée à la racine.
-LOCAL_HOOK_SCRIPTS = ("vault-health.sh", "vault-note-guard.sh")
-LOCAL_HOOK_RE = re.compile(r"(?:^|[/\"'])\.claude/hooks/(?:" + "|".join(re.escape(n) for n in LOCAL_HOOK_SCRIPTS) + r")\b")
-
-
-def _settings(vault):
-    return os.path.join(vault, ".claude", "settings.json")
-
-
-def _strip_local_hooks(text):
-    """Retire de `.claude/settings.json` les entrées qui appellent une copie locale ; rend (texte, nombre retiré).
-    Le reste du fichier (permissions, réglages, autres hooks) est gardé ; un JSON illisible n'est pas touché."""
-    try:
-        data = json.loads(text)
-    except ValueError:
-        return text, 0
-    hooks = data.get("hooks") if isinstance(data, dict) else None
-    if not isinstance(hooks, dict):
-        return text, 0
-    removed = 0
-    for event in list(hooks):
-        groups = hooks[event]
-        if not isinstance(groups, list):
-            continue
-        kept_groups = []
-        for g in groups:
-            inner = g.get("hooks") if isinstance(g, dict) else None
-            if not isinstance(inner, list):
-                kept_groups.append(g)
-                continue
-            kept = [h for h in inner if not (isinstance(h, dict) and LOCAL_HOOK_RE.search(str(h.get("command", ""))))]
-            removed += len(inner) - len(kept)
-            if kept or not inner:
-                kept_groups.append(dict(g, hooks=kept))
-        if kept_groups:
-            hooks[event] = kept_groups
-        else:
-            del hooks[event]
-    if not removed:
-        return text, 0
-    if not hooks:
-        del data["hooks"]
-    return json.dumps(data, ensure_ascii=False, indent=2) + "\n", removed
-
-
-def _local_hook_files(vault):
-    return [_settings(vault)]
-
-
-def _local_hook_scripts_to_delete(vault, writes):
-    """Copies locales que plus aucun réglage du vault n'appelle, après réécriture de `settings.json`."""
-    settings = writes.get(_settings(vault), read(_settings(vault)))
-    if settings is not None:
-        try:
-            json.loads(settings)
-        except ValueError:
-            return []                                      # réglages illisibles : impossible de savoir qui appelle quoi
-    refs = (settings or "") + (read(os.path.join(vault, ".claude", "settings.local.json")) or "")
-    out = []
-    for name in LOCAL_HOOK_SCRIPTS:
-        path = os.path.join(vault, ".claude", "hooks", name)
-        if os.path.isfile(path) and f".claude/hooks/{name}" not in refs:
-            out.append(path)
-    return out
-
-
-def _local_hook_rewrite(text):
-    return _strip_local_hooks(text)[0]
-
-
-def check_local_hooks(vault):
-    hits = []
-    text = read(_settings(vault))
-    if text is not None:
-        new, n = _strip_local_hooks(text)
-        if n:
-            hits.append({"fichier": ".claude/settings.json", "entrees_retirees": n})
-        writes = {_settings(vault): new}
-    else:
-        writes = {}
-    for path in _local_hook_scripts_to_delete(vault, writes):
-        hits.append({"fichier": os.path.relpath(path, vault).replace(os.sep, "/"), "action": "supprimé"})
-    return hits
-
-
-MIGRATIONS = [
-    {"id": "5.0.0-noms-skills", "version": "5.0.0",
-     "description": "noms de skills retirés, entre accents graves, réécrits vers leur remplaçant",
-     "controle": check_skill_names, "action": _rewrite_names, "fichiers": _procedure_files},
-    {"id": "5.3.0-hooks-locaux", "version": "5.3.0",
-     "description": "copies locales de vault-health et vault-note-guard (installations d'avant la 2.7.0) retirées de "
-                    ".claude/settings.json puis supprimées : le plugin fournit ces hooks, la copie les doublait",
-     "controle": check_local_hooks, "action": _local_hook_rewrite, "fichiers": _local_hook_files,
-     "supprimer": _local_hook_scripts_to_delete},
-]
+# Une migration : {"id", "version", "description", "controle": f(vault) -> occurrences, "action": f(texte) -> texte,
+# "fichiers": f(vault) -> chemins}. Aucune à ce jour.
+MIGRATIONS = []
 
 
 def pending_migrations(vault, stamp):
@@ -477,7 +319,7 @@ def cmd_apply(vault, do_apply):
                                 f"<!-- socle second-cerveau : fin {bid} -->", text)
             writes[path] = text
             plan.append({"unite": r["unite"], "action": "bloc remplacé"})
-    done, deletes = [], []
+    done = []
     for m in pending_migrations(vault, stamp):
         mig = next(x for x in MIGRATIONS if x["id"] == m["id"])
         if m["occurrences"]:
@@ -486,8 +328,6 @@ def cmd_apply(vault, do_apply):
                 new = mig["action"](current)
                 if new != current:
                     writes[p] = new
-            if mig.get("supprimer"):
-                deletes += [p for p in mig["supprimer"](vault, writes) if p not in deletes]
             plan.append({"migration": m["id"], "description": m["description"],
                          "fichiers": [o["fichier"] for o in m["occurrences"]]})
         done.append(m["id"])
@@ -495,14 +335,9 @@ def cmd_apply(vault, do_apply):
             if r["cas"] in ("fusion", "inconnu", "balises-absentes", "absent", "retire")]
     out = {"ecrit": do_apply, "plan": plan, "a_revoir": left, "sauvegarde": None}
     if do_apply:
-        out["sauvegarde"] = backup(vault, list(writes) + deletes)
+        out["sauvegarde"] = backup(vault, list(writes))
         for p, text in writes.items():
             write_atomic(p, text)
-        for p in deletes:
-            os.remove(p)
-            parent = os.path.dirname(p)
-            if parent != vault and not os.listdir(parent):     # `.claude/hooks/` vidé : retiré aussi
-                os.rmdir(parent)
         after = survey(vault, stamp)
         data = new_stamp_data(vault, stamp, after, done)
         write_atomic(os.path.join(vault, STAMP), render_stamp(data))

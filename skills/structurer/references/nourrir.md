@@ -1,7 +1,7 @@
 # Nourrir un projet
 
 Un projet est nourri quand il est raccroché à ce qui existe déjà, dans le vault et dans les sources
-de l'utilisateur. On ne lui génère pas de brief.
+de l'utilisateur.
 
 ## Quoi rattacher
 

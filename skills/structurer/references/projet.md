@@ -72,8 +72,7 @@ rien écraser sans validation.
 - Le sensible 🔒 se rattache en renvoi, jamais en copie (`governance.md`).
 
 ## Références
-- `references/liaison-depot.md` : checklist pour poser `repo:` et `dossier-travail:` et approuver
-  les imports du `CLAUDE.md` du dépôt.
+- `references/liaison-depot.md` : checklist pour poser `repo:` et `dossier-travail:`.
 - `references/nourrir.md` : quoi rattacher, règle de résolution des sources, délégation à
   `ranger`.
 - `ranger/references/classement.md` : frontmatter, liens, renvoi d'emplacement, renvoi plutôt

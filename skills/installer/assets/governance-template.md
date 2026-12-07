@@ -21,19 +21,13 @@ Toute écriture se range selon sa destination, pas selon qui l'écrit.
   `00-Inbox/_drafts/` en `type: draft`, `statut: en-attente`, validé par un humain. Pas d'envoi
   automatique.
 - **Cycle de sortie** (porté par `sync-vault`) : un draft `envoyé` est archivé comme trace sur son
-  projet ou client (champ `lien`) ; un draft resté `en-attente` trop longtemps est remonté dans le
-  brief puis archivé « abandonné ». `_drafts/` est un sas de transit, pas un dépôt. `sync-vault` ne
+  projet ou client (champ `lien`) ; un draft resté `en-attente` trop longtemps est rappelé
+  puis archivé « abandonné ». `_drafts/` est un sas de transit, pas un dépôt. `sync-vault` ne
   valide ni n'envoie un livrable ; il réagit aux statuts posés par l'humain.
-
-## Accès des agents
-- Par défaut, un agent lit et écrit uniquement dans les zones non sensibles que sa propre fiche
-  l'autorise.
-- Ce fichier ne nomme aucun agent ; chaque `_personas/{slug}/CLAUDE.md` déclare son périmètre.
-- Tout accès à un élément 🔒 exige une autorisation explicite, fiche par fiche.
 
 ## Confidentialité 🔒
 - Les éléments 🔒 (par exemple RH, contrats, organigramme, finances non publiques) ne sont pas
-  copiés dans le vault, uniquement référencés. Ils sont interdits aux agents sans règle explicite.
+  copiés dans le vault, uniquement référencés.
 - Toute fiche ou section sensible porte le marqueur 🔒.
 
 ## Renvoi, jamais copie
@@ -46,16 +40,5 @@ Toute écriture se range selon sa destination, pas selon qui l'écrit.
   Il nomme le connecteur qui l'atteint, repris d'une ligne de `sources.md`, et il est wikilinké au
   projet ou à l'area. Un pointeur qui ne répond plus est signalé par `sync-vault`, pas supprimé.
 
-## Index et vues : requête plutôt que liste
-- Un index tenu à la main dérive dès qu'on oublie de l'éditer. Pour voir toutes les fiches d'un type
-  ou d'un statut, on écrit une vue (`.base` Obsidian, requête sur le frontmatter), qui reste exacte
-  sans maintenance manuelle.
-- Un index à la main n'est légitime que s'il est consommé par un outil qui ne sait pas requêter (par
-  exemple un `CLAUDE.md` externe qui l'importe). Il porte alors en tête « généré par …, ne pas
-  éditer à la main » et un script le régénère depuis le frontmatter.
-- Les `_index.md` de `30-Resources/` sont une liste de capitalisation (cases à cocher, emplacement
-  actuel d'un document), pas un index de contenu : ils se remplissent par l'usage.
-
-## Sauvegarde et confidentialité technique
-- {Stratégie de sauvegarde choisie, à compléter.}
+## Confidentialité technique
 - Pas de dépôt public ni de cloud non maîtrisé si le vault contient du sensible.
