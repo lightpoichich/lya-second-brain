@@ -16,7 +16,8 @@ niveau s'appuie dessus. Rien de propre à l'utilisateur ne s'écrit entre elles.
 |---|---|---|
 | `_Meta/Schema.md` | `schema-template.md` | la date du jour |
 | `_Meta/governance.md` | `governance-template.md` | périmètre, confidentialité ; une exclusion de l'utilisateur l'emporte sur toute autre règle |
-| `_Meta/sources.md` | `sources-template.md` | une ligne par source ; `actif` si elle a été lue avec succès, `refusée` si l'utilisateur l'a refusée |
+| `_Meta/sources.md` | `sources-template.md` | une ligne par source ; `actif` si elle a été lue avec succès, `refusée` si l'utilisateur l'a refusée ; `lu le` à la date du jour pour une source lue |
+| `_Meta/activite.md` | `activite-template.md` | la section « Activité », avec ses mots ; une rubrique sans réponse est retirée |
 | `_Meta/hooks.conf` | `hooks/hooks.conf` | rien ; copie telle quelle |
 | `CLAUDE.md` | `vault-claude-template.md` | nom (celui de l'entreprise, sinon « Mon espace »), rôle, périmètre, ton ; un choix non exprimé prend la première valeur du gabarit |
 
@@ -33,16 +34,23 @@ Seuls les faits validés entrent, avec leur source en fin de ligne. Un élément
 reste dans le plan. Une section sans fait reste vide.
 
 ## 4. Retrouver le vault depuis un autre dossier
-À proposer en fin d'installation (`SKILL.md`, étape 7). Proposer d'ajouter cet encart à la fin de `~/.claude/CLAUDE.md`, en le montrant. Écrire seulement sur
-accord, en ajout ; ne rien dupliquer si la première phrase y figure déjà.
+À proposer en fin d'installation (`SKILL.md`, étape 8). Le texte, à montrer avant tout :
 
 ```
-Le vault (ta mémoire) est à {chemin absolu du vault}. Depuis un autre dossier, cherche dans son
+Le vault (ta mémoire) est à {chemin absolu du vault sur l'ordinateur}. Depuis un autre dossier, cherche dans son
 dossier 10-Projects/ la fiche dont `repo` ou `dossier-travail` désigne le dossier courant, et lis-la
 avant de commencer. Les décisions et l'avancement vont dans cette fiche (`sync-vault`).
 ```
 
-La phrase « Le vault (ta mémoire) est à » reste telle quelle : `vault-resolve.py` la lit.
+La phrase « Le vault (ta mémoire) est à » reste telle quelle : `vault-resolve.py` la lit. Sur accord, choisir selon
+l'endroit où il travaille avec Claude :
+
+- **Onglet Code ou terminal** : `~/.claude/CLAUDE.md`. Si ce dossier n'est pas accessible, demander l'accès par l'outil
+  de la session qui ouvre un dossier à Claude, s'il existe ; l'app affiche sa propre demande. Écrire en ajout, sans
+  toucher au reste ni dupliquer. Sans cet outil, ou sur refus, ne pas insister.
+- **Conversations de l'app** : elles ne lisent pas `~/.claude`. Proposer de coller le texte dans les instructions
+  globales, réglages de l'app, section Cowork ; Claude ne peut pas les modifier. Préciser qu'une conversation doit
+  aussi avoir accès au dossier du vault pour lire les fiches.
 
 ## 5. Finir
 Enregistrer ce qui a été posé, pour les mises à niveau :

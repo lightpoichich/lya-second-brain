@@ -21,6 +21,10 @@ Une session interrompue reprend par « reprends l'import ». Relancer le même i
 
 Par défaut, seul ce qui sert un projet ou un domaine actif est importé.
 
+## Reprendre l'historique Claude.ai
+
+À l'installation, Lya propose de lire la mémoire de Claude et, quand l'app le permet, de chercher dans les conversations passées. Pour reprendre tout l'historique, demander l'export du compte : Lya se charge ensuite du classement.
+
 ## Importer un projet Claude.ai
 
 1. Écrire « rapatrie mes projets Claude ». Claude donne un texte à copier.

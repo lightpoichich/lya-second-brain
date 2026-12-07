@@ -6,7 +6,7 @@ description: >-
   Claude.ai) validé en une fois, ou une pratique répétée généralisée en trame. Renvoi plutôt que
   copie pour le sensible. S'utilise quand l'utilisateur dit « importe cette note », « range cette
   page Notion », « ajoute ça à mon projet X », « importe ce dossier », « rapatrie mes projets
-  Claude », « reprends l'import », « fais-en une trame ». Pour mettre à jour les fiches après une
+  Claude », « importe mon export », « reprends l'import », « fais-en une trame ». Pour mettre à jour les fiches après une
   session, voir sync-vault.
 ---
 

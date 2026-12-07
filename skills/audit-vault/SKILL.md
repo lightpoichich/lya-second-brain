@@ -4,7 +4,7 @@ description: >-
   Contrôle technique d'un vault Obsidian PARA : wikilinks cassés, orphelines, frontmatter hors
   Schema, nommage, Inbox stale, projets à archiver, areas mortes, routines cassées, fiches
   trop lourdes. Produit un rapport daté dans 00-Inbox/ puis propose le
-  traitement par lots, sans écrire avant validation. S'utilise quand l'utilisateur dit « audit du
+  traitement par lots, sans écrire avant validation. S'utilise quand l'utilisateur dit « vérifie mon espace », « audit du
   vault », « fais le ménage », « c'est le bazar », « cette fiche est trop lourde », ou sur rituel mensuel. Pour répercuter la session en cours, voir sync-vault.
 ---
 

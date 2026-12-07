@@ -7,16 +7,16 @@ updated: {YYYY-MM-DD}
 # Sources : connecteurs du dirigeant
 
 > Registre central des sources de données du vault. Les skills qui agrègent ou importent
-> (`ranger`, `sync-vault` et les routines) lisent ce fichier
+> (`faire-le-point`, `ranger`, `sync-vault` et les routines) lisent ce fichier
 > pour savoir d'où tirer leurs informations. Un skill n'invente pas de source : il résout ce qui est
 > déclaré ici et dégrade proprement si une source manque.
 
 ## Le contrat
 
-| source | type | statut | usage | accès |
-|--------|------|--------|-------|-------|
-| Projects + Areas actifs | vault | toujours | priorités, deadlines, contexte | read direct |
-| {une ligne par source du plan} | {cloud, local} | {à brancher, actif, refusée, renvoi 🔒} | {slot servi} | {vide, ou heuristique} |
+| source | type | statut | usage | accès | lu le |
+|--------|------|--------|-------|-------|-------|
+| Projects + Areas actifs | vault | toujours | priorités, deadlines, contexte | read direct | |
+| {une ligne par source du plan} | {cloud, local} | {à brancher, actif, refusée, renvoi 🔒} | {slot servi} | {vide, ou heuristique} | {YYYY-MM-DD, ou vide} |
 
 ## Comment lire ce tableau
 
@@ -38,6 +38,7 @@ updated: {YYYY-MM-DD}
   date`, `filtrer par projet ou personne`, `borner le payload`, `jamais copié 🔒`). Elle ne porte pas
   le schéma de la source (champs, tables), qui se découvre à l'appel. Vide au départ, elle se remplit
   par l'usage quand un skill apprend la bonne requête.
+- **`lu le`** : dernière lecture complète par `installer` ou `faire-le-point`. La suivante repart de là.
 
 ## La règle de résolution
 

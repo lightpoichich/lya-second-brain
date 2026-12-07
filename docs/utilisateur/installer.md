@@ -1,6 +1,6 @@
 # Installer Lya
 
-Cette page mène de l'ajout du plug-in au premier travail réalisé avec Lya.
+Cette page mène de l'ajout du plug-in au premier travail réalisé avec Lya. Prévoir environ une heure, en une ou plusieurs fois.
 
 ## Avant de commencer
 
@@ -39,13 +39,14 @@ Deux préparations facultatives réduisent le nombre de questions :
 ## Créer le vault
 
 1. Créer un dossier vide sur l'ordinateur, par exemple `vault` dans le dossier personnel.
-2. Ouvrir une session locale de Claude sur ce dossier, dans l'onglet Code de l'app ou par un terminal. Les sessions cloud ne chargent pas les plug-ins.
+2. Dans l'app Claude de bureau, ouvrir une conversation et ajouter ce dossier. L'onglet Code, en session locale, et le terminal conviennent aussi.
 3. Écrire « installe mon second cerveau ».
 4. Choisir les outils que Lya peut lire, un par un. Elle y lit les éléments récents sans rien modifier ([détail des données lues](confidentialite.md#lecture-des-outils-connectés)).
-5. Corriger la carte proposée : projets, responsabilités, contacts. Répondre ensuite à quelques questions.
-6. Valider la carte. Les fiches sont créées avec les informations validées.
+5. Corriger la carte proposée : projets, responsabilités, contacts.
+6. Répondre à l'entretien, une vingtaine de minutes sur le métier, la priorité et les difficultés. Les réponses peuvent être dictées. Écrire « on abrège » pour passer à l'essentiel.
+7. Corriger ce que Lya a compris, puis valider. Les fiches sont créées avec les informations validées.
 
-Sans outil connecté, Lya propose de coller un texte ou de lire un dossier, et pose quelques questions de plus.
+Sans outil connecté, Lya propose de coller un texte ou de lire un dossier, puis mène l'entretien.
 
 ## Réaliser un premier travail
 
@@ -53,7 +54,12 @@ Sans outil connecté, Lya propose de coller un texte ou de lire un dossier, et p
 2. Corriger le résultat avec Claude.
 3. Accepter de l'enregistrer comme [routine](routines.md), pour le relancer par une phrase.
 
-À la fin, Lya propose d'ajouter un encart à `~/.claude/CLAUDE.md`, le fichier de consignes que Claude lit dans toutes les sessions. Il permet à Claude de retrouver le vault depuis un autre dossier. Cet ajout est facultatif.
+## Retrouver le vault depuis un autre dossier
+
+À la fin de l'installation, Lya propose d'indiquer l'emplacement du vault dans les consignes globales de Claude. Ce réglage est facultatif.
+
+- **Onglet Code et terminal** : Lya demande l'autorisation de compléter `~/.claude/CLAUDE.md`, le fichier de consignes lu dans toutes les sessions.
+- **Conversations de l'app** : copier le texte donné par Lya dans les instructions globales, dans les réglages de l'app. La conversation doit aussi avoir accès au dossier du vault.
 
 ## Reprendre une installation interrompue
 

@@ -4,7 +4,7 @@
 
 Claude rappelle le contrôle quand le dernier date de plus de 30 jours.
 
-1. Ouvrir une session dans le vault et écrire « audit du vault ». Claude relève les liens cassés, les projets à clore, les domaines inactifs, les routines à corriger et les fiches trop lourdes, puis écrit un rapport dans `00-Inbox/`.
+1. Ouvrir une session dans le vault et écrire « vérifie mon espace ». Claude relève les liens cassés, les projets à clore, les domaines inactifs, les routines à corriger et les fiches trop lourdes, puis écrit un rapport dans `00-Inbox/`.
 2. Valider les corrections simples en une fois, les autres une par une.
 
 ## Installer une nouvelle version

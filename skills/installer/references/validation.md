@@ -1,39 +1,33 @@
-# Valider
+# Valider la carte
 
 But : transformer la collecte en une carte que l'utilisateur reconnaît comme la sienne.
 
-## 1. Montrer la carte
+## Montrer la carte
 
-Dans la conversation, en une page : projets (sept au plus), responsabilités (sept au plus, aucune si rien ne l'indique), contacts
-principaux (dix au plus), chacun en une ligne. Les éléments « à confirmer » sont regroupés à la fin.
-Demander : « Qu'est-ce qui est faux, terminé ou absent, y compris ce qui n'est dans aucun outil ? ».
-Corriger le plan d'après sa réponse libre. Une correction qui ne désigne aucun élément avec certitude :
-dire comment elle a été comprise et continuer.
+Dans la conversation, en une page : projets (sept au plus), responsabilités (sept au plus, aucune si rien
+ne l'indique), contacts principaux (dix au plus), chacun en une ligne, puis les documents de
+référence et les travaux répétés en une ligne chacun. Les éléments « à confirmer » sont
+limités à trois, les plus importants.
 
-Un sujet avec une fin et un livrable est un projet, sinon une responsabilité. Le classement se
-propose, sans faire la leçon. Une responsabilité qui n'a qu'un indice attend.
+Demander : « Qu'est-ce qui est faux ou terminé ? Et quel est le sujet qui t'occupe le plus l'esprit en ce
+moment : il est dans cette liste ? ». La seconde question fait ressortir ce qu'aucun outil ne montre ; une
+réponse du type « tout est vrai » n'y répond pas, la reposer une fois.
 
-## 2. Compléter, quatre questions au plus
+Corriger le plan d'après sa réponse. Une correction qui ne désigne aucun élément avec certitude : dire
+comment elle a été comprise et continuer.
 
-Une question à la fois. Sauter celle dont la collecte donne la réponse.
+Un sujet avec une fin et un livrable est un projet, sinon une responsabilité. Le classement se propose, sans
+faire la leçon.
 
-1. Quel est ton rôle, et que doit couvrir cet espace (tout, le travail seulement, une entreprise) ?
-2. Qu'est-ce qui ne doit jamais entrer ici ?
-3. Comment veux-tu que je te parle : tutoiement ou vouvoiement, court ou détaillé, et est-ce que je
-   propose ou est-ce que j'agis puis te rends compte ?
-4. Qu'est-ce que tu dois produire cette semaine et que tu refais souvent ?
+**Sujet confidentiel** : s'il en confie un, demander sous quel nom neutre le suivre, ou s'il faut l'oublier. Le vrai
+nom, les parties et les montants ne s'écrivent nulle part.
 
-Sans aucune source lue, deux questions s'ajoutent au début : « Sur quoi travailles-tu en ce moment,
-et pour quand ? » et « De quoi es-tu responsable en permanence ? ».
+**Nom, entreprise ou rôle inconnus** : les demander avec la carte.
 
-« Je ne sais pas » est une réponse : appliquer le défaut et avancer. Défauts : travail seulement ;
-documents RH, contrats et finances en lien seulement ; tutoiement, court, propose avant d'agir.
+**Sans aucune source lue**, demander d'abord : « Sur quoi travailles-tu en ce moment, et pour quand ? » puis
+« De quoi es-tu responsable en permanence ? ».
 
-## 3. Obtenir l'accord
-
-Avec la dernière question, montrer la carte corrigée et demander : « Je crée ton espace avec ça ? ». Sur
-accord, passer à
-`etape: creation`.
+Passer à `etape: entretien`.
 
 ## Gabarit de `00-Inbox/plan-vault.md`
 
@@ -42,7 +36,7 @@ Une section sans matière reste vide.
 ```markdown
 ---
 type: plan
-etape: { collecte | validation | creation | premier-cas | termine }
+etape: { collecte | validation | entretien | creation | premier-cas | termine }
 date: {YYYY-MM-DD}
 ---
 
@@ -68,10 +62,19 @@ date: {YYYY-MM-DD}
 ## Travaux répétés
 - {travail} : {fréquence, prochaine échéance, sources nécessaires}
 
+## Activité
+- Métier : {…}
+- Déroulé d'un dossier : {…}
+- Priorité : {…}
+- Ce qui coince : {tension ; exemple ; coût ; cause ; piste}
+- Façon de faire : {…}
+- Vocabulaire : {…}
+
 ## Réglages
-- Rôle : {…}
+- Nom, entreprise et rôle : {…}
 - Périmètre : {…}
-- Exclu ou confidentiel : {…}
+- Exclu ou confidentiel : {sans nommer un sujet secret}
+- Accès : {seul, ou dossier partagé avec …}
 - Ton : {…}
 
 ## À confirmer

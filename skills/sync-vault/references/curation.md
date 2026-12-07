@@ -13,6 +13,7 @@ s'écrit dans `## Journal` (section 7).
 | Deadline qui bouge | fiche Project | remplacer `deadline`, avec la raison si utile |
 | Todo fait ou nouveau | fiche porteuse | retirer le fait, ajouter le neuf |
 | Fait structurant, contact, périmètre | fiche la plus proche | intégrer à la bonne section |
+| Priorité qui change, difficulté nouvelle ou réglée, façon de faire précisée | `_Meta/activite.md`, depuis le vault seulement | remplacer, avec les mots de l'utilisateur ; jamais d'interprétation ni de jugement sur une personne |
 | Réunion, avancement daté, incident, échange | fiche porteuse (section `## Journal`) | une entrée complète en tête du journal (section 7) ; l'état courant de la fiche se met à jour en une ligne |
 
 ## 2. Ce qu'on garde
@@ -49,10 +50,11 @@ renvoi. Le vault est toujours joignable.
 
 Le registre se tient vrai dans les deux sens, sur joignabilité constatée dans la session (sonde
 `ToolSearch` positive ou usage réussi), jamais sur parole :
-- **Démoter ou élaguer** : un `statut` déclaré `actif` mais injoignable repasse `à brancher` ; un
+- **Démoter ou élaguer** : un `statut` déclaré `actif` mais injoignable en entier repasse `à brancher` ; un
   indice `accès` périmé est retiré. Signaler sans broder.
-- **Promouvoir ou ajouter** : une source `à brancher` qui répond passe `actif` ; un connecteur
-  joignable absent du registre y entre en ligne `actif`.
+- **Promouvoir ou ajouter** : seulement une source dont l'utilisateur a autorisé la lecture. Une source
+  `à brancher` ainsi autorisée et qui répond passe `actif`. Un connecteur joignable mais jamais autorisé
+  n'entre pas au registre.
 - **Ne rien inventer** : ni `usage`, ni schéma de la source ; `accès` seulement si une heuristique
   d'appel étroit a émergé du sondage. Une source `renvoi 🔒` ou `refusée` n'est jamais promue.
 

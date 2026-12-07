@@ -109,7 +109,7 @@ l'en sort.
 État de l'installation, dans `00-Inbox/plan-vault.md`. Écrit par `installer`.
 ```yaml
 type: plan
-etape: { collecte | validation | creation | premier-cas | termine }
+etape: { collecte | validation | entretien | creation | premier-cas | termine }
 date: {YYYY-MM-DD}
 ```
 
@@ -129,7 +129,7 @@ findings: { critical: N, warnings: N, infos: N }
 ```
 
 ### `moc`
-Fiche de `_Meta/` (Schema, governance, sources) ou index.
+Fiche de `_Meta/` (Schema, governance, sources, activite) ou index.
 ```yaml
 type: moc
 topic: { ... }

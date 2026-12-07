@@ -4,7 +4,7 @@ description: >-
   Met à jour et consolide les fiches du vault à partir de la conversation en cours. Depuis le vault :
   décisions, statuts, todos, sections « À répercuter » et sas 00-Inbox/_drafts/. Depuis un dossier de travail relié à un projet, dépôt de code ou dossier sans git : la
   seule fiche projet, le reste déposé en « À répercuter ». Agit sans validation et réécrit plutôt
-  qu'empiler. S'utilise quand l'utilisateur dit « sync le vault », « sync le projet », « mets à jour
+  qu'empiler. S'utilise quand l'utilisateur dit « mets à jour mes fiches », « sync le vault », « sync le projet », « mets à jour
   la fiche projet », « répercute ce qu'on a décidé », ou sur rappel du hook Stop en fin de tour.
 ---
 

@@ -31,5 +31,8 @@ Pour chaque unité à revoir : montrer ce que la version apporte et ce que l'uti
 proposer un texte qui garde les deux, écrire sur accord, puis `accept`. Garder sa version est un choix
 valable, à noter aussi par `accept`.
 
+Un vault sans `_Meta/activite.md` : proposer l'entretien (`references/entretien.md`), sans les réglages déjà
+faits, puis créer la fiche depuis son gabarit et ajouter son import au `CLAUDE.md`, sur accord.
+
 ## 4. Rendre compte
 Ce qui a changé et où le voir, en quelques lignes.

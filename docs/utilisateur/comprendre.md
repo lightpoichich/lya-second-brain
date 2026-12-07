@@ -64,7 +64,7 @@ flowchart LR
 |---|---|---|
 | Une source externe entre dans le vault | « importe cette note », « importe ce dossier » | `ranger` |
 | Un document confidentiel ou vivant ailleurs reste à sa source | décidé à l'import | `ranger` |
-| Une conversation met à jour les fiches | automatique en fin de session, ou « sync le vault » | `sync-vault` |
+| Une conversation met à jour les fiches | en fin de session, ou « mets à jour mes fiches » | `sync-vault` |
 | Une pratique répétée devient une trame | « fais-en une trame » | `ranger` |
 | Un projet terminé part en archive | « archive le projet X », ou proposé par l'audit | `structurer` |
 | Un domaine disparu part en archive, ses notes utiles deviennent des références | « archive l'area X », ou proposé par l'audit | `structurer` |

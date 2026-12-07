@@ -15,7 +15,7 @@ Faire l'inventaire avant de poser une question : outils et connecteurs joignable
 | Messagerie | Gmail, Outlook, Slack | projets actifs, demandes en attente, contacts |
 | Documents | Google Drive, SharePoint, Notion, dossier de l'ordinateur | livrables, méthodes, offres |
 | Suivi | Linear, Airtable, CRM, Asana | projets, statuts, clients |
-| Historique Claude | export du compte Claude.ai | mémoire et projets déjà décrits |
+| Historique Claude | mémoire, recherche dans les conversations passées, export du compte | métier, projets et préférences déjà décrits |
 
 Cet inventaire ne lit aucune donnée. Un connecteur listé n'est « actif » qu'après une première lecture
 réussie, une fois l'accord donné. Un connecteur qui demande une connexion se signale comme « à connecter ».
@@ -23,11 +23,15 @@ réussie, une fois l'accord donné. Un connecteur qui demande une connexion se s
 ## 2. Demander l'accord
 
 Un seul message, avec :
-1. les outils joignables, et pour chacun ce qui serait lu et sur quelle période ;
+1. les outils joignables, historique Claude toujours compris, et pour chacun ce qui serait lu et sur quelle période ;
 2. les outils utiles à connecter, deux au plus, en commençant par l'agenda puis la messagerie ou les
    documents. Demander aussi quels outils il utilise s'ils ne sont pas visibles ;
 3. les règles : Lya lit sans rien modifier ; ce qu'elle lit est transmis à Anthropic, comme toute
-   conversation avec Claude ; le vault ne garde que les faits qu'il validera.
+   conversation avec Claude ; le vault ne garde que les faits qu'il validera. L'accord vaut pour l'installation et
+   pour les fois où il demandera « fais le point » ; il peut le retirer à tout moment.
+
+4. une question : « Y a-t-il un sujet que je ne dois ni lire ni noter ? ». Ce sujet s'écarte dès maintenant,
+   dans toutes les étapes, et son nom ne s'écrit nulle part.
 
 Il répond source par source (« agenda et Drive, pas les mails »). Sans réponse claire sur une source,
 elle n'est pas lue. Un refus ne se rediscute pas.
@@ -39,14 +43,24 @@ la liste des sources et de leur état.
 n'apparaît pas ensuite dans la session, en ouvrir une nouvelle sur le même dossier et écrire
 « reprends l'installation ».
 
-**Export Claude.ai** : le proposer à qui utilise déjà Claude ; la démarche est dans
-`ranger/references/claude-ai.md`, section 2. Il arrive par mail : ne pas l'attendre. S'il est déjà là :
+**Historique Claude.ai** : toujours le proposer, en deux niveaux.
+1. *Tout de suite, sans rien faire* : la mémoire de Claude et, si la session offre une recherche dans les
+   conversations passées, les sujets qui reviennent. Chercher les noms de projets et de clients trouvés
+   ailleurs, dix recherches au plus. Cette recherche peut ne pas couvrir les conversations rangées dans des
+   projets : le dire.
+2. *Complet, avec un geste de sa part* : l'export du compte. Claude ne peut pas le lancer. Donner les trois clics
+   (Réglages, Confidentialité, Exporter les données ; détail dans `ranger/references/claude-ai.md`, section 2)
+   et dire : « Dépose les fichiers reçus par mail dans un dossier, dis-le-moi et je m'occupe du reste. » Ne pas
+   l'attendre. À son arrivée, même après l'installation, lancer le mode lot de `ranger`. Noter « export demandé »
+   dans les sources du plan, et le rappeler au passage de relais.
+
+Si l'export est déjà là :
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/hooks/vault-inventory.py" scan "{dossier de l'export}" --label claude
 ```
 
-Lire dans le dossier d'extraction la mémoire générale et celle des projets, rien d'autre.
+Lire maintenant la mémoire générale et celle des projets ; l'import complet se propose après la création.
 
 **Aucun outil** : proposer de coller un texte (présentation, liste de tâches, compte rendu) ou de
 désigner un dossier de l'ordinateur. Sinon, passer à la validation, qui pose alors plus de questions.
@@ -58,7 +72,7 @@ le quota de l'utilisateur.
 
 | Ordre | Famille | Période | Borne |
 |---|---|---|---|
-| 1 | Historique Claude | tout | mémoire seulement |
+| 1 | Historique Claude | tout | mémoire d'abord ; 10 recherches à la fin, avec les noms trouvés |
 | 2 | Agenda | 30 jours passés, 14 à venir | titres, participants, dates |
 | 3 | Suivi | éléments ouverts | 50 éléments |
 | 4 | Comptes rendus | 30 jours | 10 plus récents |
