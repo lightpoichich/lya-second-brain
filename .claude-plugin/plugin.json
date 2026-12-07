@@ -1,0 +1,21 @@
+{
+  "name": "lya",
+  "description": "Lya donne à Claude la mémoire de votre activité. Un entretien la met en place, puis vos fiches sont mises à jour au fil de vos conversations.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Lucas Clément",
+    "url": "https://devlc.co"
+  },
+  "homepage": "https://github.com/lightpoichich/lya-second-brain",
+  "repository": "https://github.com/lightpoichich/lya-second-brain",
+  "keywords": [
+    "obsidian",
+    "vault",
+    "second-cerveau",
+    "para",
+    "scaffolding",
+    "brief",
+    "pkm"
+  ],
+  "license": "MIT"
+}

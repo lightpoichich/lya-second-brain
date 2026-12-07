@@ -1,0 +1,18 @@
+{
+  "name": "lya-second-brain",
+  "owner": {
+    "name": "Lucas Clément"
+  },
+  "metadata": {
+    "description": "Lya donne à Claude la mémoire de votre activité. Un entretien la met en place, puis vos fiches sont mises à jour au fil de vos conversations.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "lya",
+      "source": "./",
+      "description": "Lya donne à Claude la mémoire de votre activité. Un entretien la met en place, puis vos fiches sont mises à jour au fil de vos conversations.",
+      "version": "0.1.0"
+    }
+  ]
+}
